@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://dqh5mevx0pm2w"]
+
+[ext_resource type="Script" path="res://script/dash_test.gd" id="1_eto8w"]
+[ext_resource type="Texture2D" uid="uid://cjsb6nfregpty" path="res://icon.svg" id="3_eajsj"]
+[ext_resource type="Texture2D" uid="uid://7hx6xvqqgxm4" path="res://game assets/zagh/Idle/Idle.png" id="3_nbdvx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nbdvx"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(503, 288)
+
+[node name="Icon" type="Sprite2D" parent="Marker2D"]
+scale = Vector2(0.275, 0.275)
+texture = ExtResource("3_eajsj")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(906, 501)
+script = ExtResource("1_eto8w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_nbdvx")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.454334, 0.454334)
+texture = ExtResource("3_nbdvx")

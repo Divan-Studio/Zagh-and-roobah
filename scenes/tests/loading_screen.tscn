@@ -1,0 +1,84 @@
+[gd_scene load_steps=4 format=3 uid="uid://cneyvugrbneni"]
+
+[ext_resource type="FontFile" uid="uid://e1fxg1v3i18w" path="res://fonts/andlso.ttf" id="1_v6r4e"]
+
+[sub_resource type="GDScript" id="GDScript_v6r4e"]
+script/source = "extends Control
+
+var target_scene: String
+
+func _ready():
+	target_scene = GameManager.targt_scene_path
+	if target_scene == \"\":
+		print(\"nothing found\")
+		target_scene = \"res://scenes/tests/game_manager.tscn\"
+	var error = ResourceLoader.load_threaded_request(target_scene)
+	if error != OK:
+		print(\"failed to load level:  \" ,error)
+		get_tree().change_scene_to_file(target_scene)
+
+func _process(_delta):
+	var progress = []
+	var state = ResourceLoader.load_threaded_get_status(target_scene, progress)
+	
+	match state:
+		ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			$CenterContainer/VBoxContainer/ProgressBar.value = progress[0] * 100.0
+		ResourceLoader.THREAD_LOAD_LOADED:
+			var game_scene = ResourceLoader.load_threaded_get(target_scene)
+			await get_tree().create_timer(1).timeout
+			get_tree().change_scene_to_packed(game_scene)
+		ResourceLoader.THREAD_LOAD_FAILED:
+			print(\"failed to load scene\")
+			get_tree().quit()
+		_:
+			print(state)
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_awidu"]
+font = ExtResource("1_v6r4e")
+font_size = 35
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_v6r4e")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "درحال بارگزاری..."
+label_settings = SubResource("LabelSettings_awidu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4

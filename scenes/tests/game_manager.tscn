@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccrr12i7hjlli"]
+
+[ext_resource type="Texture2D" uid="uid://c284ol5tviprw" path="res://game assets/bg/test.png" id="1_kapy3"]
+[ext_resource type="PackedScene" uid="uid://c4i0yv1npuy24" path="res://scenes/tests/main_menu.tscn" id="2_x45o5"]
+
+[sub_resource type="GDScript" id="GDScript_ig2gp"]
+script/source = "extends CanvasLayer
+
+var main_size = Vector2(2400 , 1080)
+var max_aspect = 20.0 / 9
+var bar_left: ColorRect
+var bar_right: ColorRect
+
+func _ready():
+	bar_left = bar_setting()
+	bar_right = bar_setting()
+	get_window().size_changed.connect(window_resize)
+
+func bar_setting():
+	var bar = ColorRect.new()
+	bar.color = Color.BLACK
+	bar.hide()
+	add_child(bar)
+	return bar
+
+func window_resize():
+	var current_size = get_viewport().get_visible_rect().size
+	var current_aspect = current_size.x / current_size.y
+	if current_aspect > max_aspect:
+		var bar_size = Vector2((current_size.x - main_size.x) / 2.0 , current_size.y)
+		bar_left.size = bar_size
+		bar_right.size = bar_size
+		bar_right.position = current_size - bar_size
+		bar_left.position = Vector2.ZERO
+		bar_right.show()
+		bar_left.show()
+	else:
+		bar_left.hide()
+		bar_right.hide()
+"
+
+[node name="game manager" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.31042, 1)
+texture = ExtResource("1_kapy3")
+
+[node name="viewport setting" type="Node2D" parent="."]
+
+[node name="bars" type="CanvasLayer" parent="viewport setting"]
+script = SubResource("GDScript_ig2gp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="MainMenu" parent="." instance=ExtResource("2_x45o5")]

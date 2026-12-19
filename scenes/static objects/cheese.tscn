@@ -1,0 +1,208 @@
+[gd_scene load_steps=30 format=3 uid="uid://c3wa5og12lbu8"]
+
+[ext_resource type="Script" path="res://script/static objects/cheese.gd" id="1_gv0ur"]
+[ext_resource type="Texture2D" uid="uid://5eq3mucws4q3" path="res://game assets/static objects/cheese/777/frame0000.png" id="2_njxlu"]
+[ext_resource type="Texture2D" uid="uid://vo2v2rycjaw7" path="res://game assets/static objects/cheese/777/frame0001.png" id="3_euany"]
+[ext_resource type="Texture2D" uid="uid://dnyqsybb20wyc" path="res://game assets/static objects/cheese/777/frame0002.png" id="4_k7wti"]
+[ext_resource type="Texture2D" uid="uid://jwme7xecgrae" path="res://game assets/static objects/cheese/777/frame0003.png" id="5_oa3p7"]
+[ext_resource type="Texture2D" uid="uid://bfw5oh0kvr80i" path="res://game assets/static objects/cheese/777/frame0004.png" id="6_1n7xw"]
+[ext_resource type="Texture2D" uid="uid://b85gpooqrdikl" path="res://game assets/static objects/cheese/2/frame0000.png" id="7_nnkuv"]
+[ext_resource type="Texture2D" uid="uid://balxx6x3ub5cg" path="res://game assets/static objects/cheese/777/frame0005.png" id="7_uen3p"]
+[ext_resource type="Texture2D" uid="uid://dmc220vn5xpwp" path="res://game assets/static objects/cheese/777/frame0006.png" id="8_me5cl"]
+[ext_resource type="Texture2D" uid="uid://byx4o7oyqyvo5" path="res://game assets/static objects/cheese/2/frame0001.png" id="8_rw74j"]
+[ext_resource type="Texture2D" uid="uid://dpellgsgsojw6" path="res://game assets/static objects/cheese/2/frame0002.png" id="9_kaxhv"]
+[ext_resource type="Texture2D" uid="uid://boup6lk08r0ii" path="res://game assets/static objects/cheese/777/frame0007.png" id="9_vjv81"]
+[ext_resource type="Texture2D" uid="uid://bhhajird1xl6" path="res://game assets/static objects/cheese/777/frame0008.png" id="10_hxjue"]
+[ext_resource type="Texture2D" uid="uid://c7x308q8chfqc" path="res://game assets/static objects/cheese/3/frame0000.png" id="10_uaryi"]
+[ext_resource type="Texture2D" uid="uid://oou03qyh107b" path="res://game assets/static objects/cheese/3/frame0001.png" id="11_6nfs5"]
+[ext_resource type="Texture2D" uid="uid://b5o4hrr1bacf8" path="res://game assets/static objects/cheese/3/frame0002.png" id="12_4orii"]
+[ext_resource type="Texture2D" uid="uid://djhxsbwgb5m1s" path="res://game assets/static objects/cheese/3/frame0003.png" id="13_ppu7n"]
+[ext_resource type="Texture2D" uid="uid://b1y1m41eq7s2v" path="res://game assets/static objects/cheese/3/frame0004.png" id="14_suc56"]
+[ext_resource type="Texture2D" uid="uid://blbw8jcalr1ji" path="res://game assets/static objects/cheese/3/frame0005.png" id="15_qnobr"]
+[ext_resource type="Texture2D" uid="uid://cm188ily1k28o" path="res://game assets/static objects/cheese/3/frame0006.png" id="16_nyy52"]
+[ext_resource type="Texture2D" uid="uid://c7hk4hovx1plq" path="res://game assets/static objects/cheese/3/frame0007.png" id="17_sokac"]
+[ext_resource type="Texture2D" uid="uid://d3uumo0fs02vl" path="res://game assets/static objects/cheese/3/frame0008.png" id="18_v60f8"]
+[ext_resource type="Texture2D" uid="uid://cmrqvdq2ka71j" path="res://game assets/static objects/cheese/3/frame0009.png" id="19_0ualh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yr3xt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_njxlu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_euany")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k7wti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_oa3p7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1n7xw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uen3p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_me5cl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_vjv81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hxjue")
+}],
+"loop": false,
+"name": &"eaten",
+"speed": 15.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hgqjx"]
+radius = 73.0
+height = 186.0
+
+[sub_resource type="Animation" id="Animation_lt2e2"]
+resource_name = "Cheese_Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cheese:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -12), Vector2(0, -0.24)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cheese:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.4, 2),
+"transitions": PackedFloat32Array(0.63728, -1.51572, 2, -2),
+"update": 0,
+"values": [0.0, -0.0872665, 0.0872665, 0.0122718]
+}
+
+[sub_resource type="Animation" id="Animation_ry6nl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cheese:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cheese:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ixifk"]
+_data = {
+"Cheese_Idle": SubResource("Animation_lt2e2"),
+"RESET": SubResource("Animation_ry6nl")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_15qp7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_uaryi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_6nfs5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4orii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ppu7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_suc56")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qnobr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nyy52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_sokac")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_v60f8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_0ualh")
+}],
+"loop": false,
+"name": &"destroy",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_nnkuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rw74j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_kaxhv")
+}],
+"loop": true,
+"name": &"spark",
+"speed": 12.0
+}]
+
+[node name="Cheese" type="Area2D"]
+script = ExtResource("1_gv0ur")
+
+[node name="Cheese" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yr3xt")
+animation = &"eaten"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -5)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_hgqjx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ixifk")
+}
+autoplay = "Cheese_Idle"
+
+[node name="CheeseEffect" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(0.853333, 0.853333)
+sprite_frames = SubResource("SpriteFrames_15qp7")
+animation = &"destroy"
+autoplay = "spark"
+frame = 9
+frame_progress = 1.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

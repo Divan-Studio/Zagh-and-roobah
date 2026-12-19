@@ -1,0 +1,89 @@
+[gd_scene load_steps=4 format=3 uid="uid://xe380dgmh3lc"]
+
+[ext_resource type="Script" path="res://script/ui test/season_select2.gd" id="1_8n364"]
+[ext_resource type="PackedScene" uid="uid://dlhx1t478ctpo" path="res://scenes/tests/VHS's/vhs_00.tscn" id="2_cd2sq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ysf41"]
+size = Vector2(396, 1081)
+
+[node name="SeasonSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_8n364")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.518503, 0.518503, 0.518503, 1)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VHSContainer" type="Node2D" parent="Control"]
+
+[node name="VHS_00" parent="Control/VHSContainer" instance=ExtResource("2_cd2sq")]
+
+[node name="VHS_01" parent="Control/VHSContainer" instance=ExtResource("2_cd2sq")]
+position = Vector2(716, 0)
+
+[node name="VHS_02" parent="Control/VHSContainer" instance=ExtResource("2_cd2sq")]
+position = Vector2(1424, 0)
+
+[node name="VHS_03" parent="Control/VHSContainer" instance=ExtResource("2_cd2sq")]
+position = Vector2(2085, 0)
+
+[node name="VHS_04" parent="Control/VHSContainer" instance=ExtResource("2_cd2sq")]
+position = Vector2(2856, 0)
+
+[node name="AreaL" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="areaL" type="Area2D" parent="AreaL"]
+z_index = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaL/areaL"]
+position = Vector2(185, 0)
+shape = SubResource("RectangleShape2D_ysf41")
+
+[node name="AreaR" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="areaR" type="Area2D" parent="AreaR"]
+z_index = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaR/areaR"]
+position = Vector2(-190, 0)
+shape = SubResource("RectangleShape2D_ysf41")
+
+[connection signal="input_event" from="AreaL/areaL" to="." method="_on_areaL_input_event"]
+[connection signal="input_event" from="AreaR/areaR" to="." method="_on_areaR_input_event"]

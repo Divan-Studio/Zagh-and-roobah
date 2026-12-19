@@ -1,0 +1,462 @@
+[gd_scene load_steps=28 format=3 uid="uid://dre004hbrykj1"]
+
+[ext_resource type="Texture2D" uid="uid://bjit6vpjm34yu" path="res://game assets/ui/player controls/fly.png" id="1_qneq4"]
+[ext_resource type="Script" path="res://script/controls/fly_touch_inpuut.gd" id="2_tu5m2"]
+[ext_resource type="Texture2D" uid="uid://kc5c3ueh0m1l" path="res://game assets/ui/player controls/dash.png" id="3_b1qkg"]
+[ext_resource type="Script" path="res://script/controls/dash_touch_input.gd" id="4_kaud0"]
+[ext_resource type="Texture2D" uid="uid://luoby2slhxad" path="res://game assets/ui/player controls/left.png" id="5_uqrrq"]
+[ext_resource type="Script" path="res://script/controls/left_touch_input.gd" id="6_dtvrv"]
+[ext_resource type="Texture2D" uid="uid://cmoxeupgrmtuv" path="res://game assets/ui/player controls/right.png" id="7_l3iq7"]
+[ext_resource type="Script" path="res://script/controls/right_touch_input.gd" id="8_c6683"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uli2q"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8f8w5"]
+radius = 170.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ohe3"]
+size = Vector2(370, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nmp27"]
+size = Vector2(370, 200)
+
+[sub_resource type="Animation" id="Animation_7yos8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 0.8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-261, -260)]
+}
+
+[sub_resource type="Animation" id="Animation_7mbro"]
+resource_name = "jump_button_pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.8), Vector2(0.705, 0.705)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(-261, -260), Vector2(-246, -260)]
+}
+
+[sub_resource type="Animation" id="Animation_c6rvn"]
+resource_name = "jump_button_released"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.705, 0.705), Vector2(0.8, 0.8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(-246, -260), Vector2(-261, -260)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xrtyr"]
+_data = {
+"RESET": SubResource("Animation_7yos8"),
+"jump_button_pressed": SubResource("Animation_7mbro"),
+"jump_button_released": SubResource("Animation_c6rvn")
+}
+
+[sub_resource type="Animation" id="Animation_si7kk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Dash/dash touch input:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.71, 0.71)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Dash/dash touch input:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-521, -201)]
+}
+
+[sub_resource type="Animation" id="Animation_n74k2"]
+resource_name = "dash_button_pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Dash/dash touch input:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5, 1),
+"update": 0,
+"values": [Vector2(0.71, 0.71), Vector2(0.675, 0.675), Vector2(0.71, 0.71)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Dash/dash touch input:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5, 1),
+"update": 0,
+"values": [Vector2(-521, -201), Vector2(-519, -216), Vector2(-521, -201)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pn65j"]
+_data = {
+"RESET": SubResource("Animation_si7kk"),
+"dash_button_pressed": SubResource("Animation_n74k2")
+}
+
+[sub_resource type="Animation" id="Animation_pn65j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(32, -195)]
+}
+
+[sub_resource type="Animation" id="Animation_44saj"]
+resource_name = "left_button_pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 0.9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(32, -195), Vector2(20, -186)]
+}
+
+[sub_resource type="Animation" id="Animation_5f8cm"]
+resource_name = "left_button_released"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(20, -186), Vector2(32, -195)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gm488"]
+_data = {
+"RESET": SubResource("Animation_pn65j"),
+"left_button_pressed": SubResource("Animation_44saj"),
+"left_button_released": SubResource("Animation_5f8cm")
+}
+
+[sub_resource type="Animation" id="Animation_daiq8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(417, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ff6ho"]
+resource_name = "right_button_pressed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(417, -200), Vector2(463, -189)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 0.9)]
+}
+
+[sub_resource type="Animation" id="Animation_gm488"]
+resource_name = "right_button_released"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(463, -189), Vector2(417, -200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.9, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kay4s"]
+_data = {
+"RESET": SubResource("Animation_daiq8"),
+"right_button_pressed": SubResource("Animation_ff6ho"),
+"right_button_released": SubResource("Animation_gm488")
+}
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fly" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="fly touch inpuut" type="TouchScreenButton" parent="Fly"]
+position = Vector2(-261, -260)
+scale = Vector2(0.8, 0.8)
+texture_normal = ExtResource("1_qneq4")
+shape = SubResource("CircleShape2D_uli2q")
+script = ExtResource("2_tu5m2")
+
+[node name="Dash" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="dash touch input" type="TouchScreenButton" parent="Dash"]
+position = Vector2(-521, -201)
+scale = Vector2(0.71, 0.71)
+texture_normal = ExtResource("3_b1qkg")
+shape = SubResource("CircleShape2D_8f8w5")
+script = ExtResource("4_kaud0")
+
+[node name="Left" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="left touch input" type="TouchScreenButton" parent="Left"]
+position = Vector2(32, -195)
+texture_normal = ExtResource("5_uqrrq")
+shape = SubResource("RectangleShape2D_0ohe3")
+script = ExtResource("6_dtvrv")
+
+[node name="Right" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="right touch input" type="TouchScreenButton" parent="Right"]
+position = Vector2(417, -200)
+texture_normal = ExtResource("7_l3iq7")
+shape = SubResource("RectangleShape2D_nmp27")
+script = ExtResource("8_c6683")
+
+[node name="FlyButtonAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Fly/fly touch inpuut")
+libraries = {
+"": SubResource("AnimationLibrary_xrtyr")
+}
+
+[node name="DashButtonAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Dash/dash touch input")
+libraries = {
+"": SubResource("AnimationLibrary_pn65j")
+}
+
+[node name="LeftButtonAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Left/left touch input")
+libraries = {
+"": SubResource("AnimationLibrary_gm488")
+}
+
+[node name="RightButtonAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Right/right touch input")
+libraries = {
+"": SubResource("AnimationLibrary_kay4s")
+}
+
+[connection signal="pressed" from="Fly/fly touch inpuut" to="Fly/fly touch inpuut" method="_on_pressed"]
+[connection signal="released" from="Fly/fly touch inpuut" to="Fly/fly touch inpuut" method="_on_released"]
+[connection signal="pressed" from="Dash/dash touch input" to="Dash/dash touch input" method="_on_pressed"]
+[connection signal="released" from="Dash/dash touch input" to="Dash/dash touch input" method="_on_released"]
+[connection signal="pressed" from="Left/left touch input" to="Left/left touch input" method="_on_pressed"]
+[connection signal="released" from="Left/left touch input" to="Left/left touch input" method="_on_released"]
+[connection signal="pressed" from="Right/right touch input" to="Right/right touch input" method="_on_pressed"]
+[connection signal="released" from="Right/right touch input" to="Right/right touch input" method="_on_released"]

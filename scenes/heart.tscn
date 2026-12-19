@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://hx5wftqd6r4c"]
+
+[ext_resource type="Texture2D" uid="uid://frwq62of13p4" path="res://game assets/1.png" id="2_krgnv"]
+[ext_resource type="Texture2D" uid="uid://bh71yvt2e7qtj" path="res://game assets/2.png" id="3_txm48"]
+
+[sub_resource type="GDScript" id="GDScript_v30as"]
+script/source = "# Heart.gd (Attach to each heart's root)
+extends TextureRect
+
+@export var full_texture: Texture2D
+@export var empty_texture: Texture2D
+
+func set_full(is_full: bool):
+	if is_full:
+		texture = full_texture
+	else:
+		texture = empty_texture
+"
+
+[node name="Heart" type="TextureRect"]
+offset_right = 128.0
+offset_bottom = 128.0
+stretch_mode = 3
+script = SubResource("GDScript_v30as")
+full_texture = ExtResource("2_krgnv")
+empty_texture = ExtResource("3_txm48")

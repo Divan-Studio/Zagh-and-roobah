@@ -1,0 +1,78 @@
+[gd_scene load_steps=14 format=3 uid="uid://bnjy65ok6tatb"]
+
+[ext_resource type="Texture2D" uid="uid://cfrasbmx435dm" path="res://game assets/static objects/tree_effect/frame0000.png" id="1_1p6wk"]
+[ext_resource type="Texture2D" uid="uid://lxb4h0gvld43" path="res://game assets/static objects/tree_effect/frame0001.png" id="2_7bq00"]
+[ext_resource type="Texture2D" uid="uid://clv2se5yn7luc" path="res://game assets/static objects/tree_effect/frame0002.png" id="3_7ehfi"]
+[ext_resource type="Texture2D" uid="uid://bfbig3sc2f6gw" path="res://game assets/static objects/tree_effect/frame0003.png" id="4_wgt0u"]
+[ext_resource type="Texture2D" uid="uid://diwso0o84m5ag" path="res://game assets/static objects/tree_effect/frame0004.png" id="5_o5xnt"]
+[ext_resource type="Texture2D" uid="uid://2wlk2eu1vol7" path="res://game assets/static objects/tree_effect/frame0005.png" id="6_da3wk"]
+[ext_resource type="Texture2D" uid="uid://ckdt0tekpkilb" path="res://game assets/static objects/tree_effect/frame0006.png" id="7_x5itj"]
+[ext_resource type="Texture2D" uid="uid://bg3ayvtlhch2j" path="res://game assets/static objects/tree_effect/frame0007.png" id="8_uibol"]
+[ext_resource type="Texture2D" uid="uid://dw4l5ieapxmao" path="res://game assets/static objects/tree_effect/frame0008.png" id="9_xk3a6"]
+[ext_resource type="Texture2D" uid="uid://bsuupmkbdwary" path="res://game assets/static objects/tree_effect/frame0009.png" id="10_ergs8"]
+[ext_resource type="Texture2D" uid="uid://crirqqv5imq06" path="res://game assets/static objects/tree_effect/frame0010.png" id="11_7bq00"]
+
+[sub_resource type="GDScript" id="GDScript_nrg1p"]
+script/source = "extends Node2D
+
+@onready var effect_anim = $EffectAnimation
+
+func _ready():
+	effect_anim.frame = 0
+	await effect_anim.animation_finished
+	queue_free()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ehfi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1p6wk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7bq00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7ehfi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_wgt0u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o5xnt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_da3wk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x5itj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uibol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_xk3a6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ergs8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_7bq00")
+}],
+"loop": false,
+"name": &"effect",
+"speed": 12.0
+}]
+
+[node name="TreeEffect" type="Node2D"]
+z_index = -2
+script = SubResource("GDScript_nrg1p")
+
+[node name="EffectAnimation" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 92)
+scale = Vector2(0.725393, 0.725393)
+sprite_frames = SubResource("SpriteFrames_7ehfi")
+animation = &"effect"
+autoplay = "effect"
+frame = 10
+frame_progress = 1.0

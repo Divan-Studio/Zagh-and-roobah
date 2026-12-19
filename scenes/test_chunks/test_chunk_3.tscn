@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdtj63jh44ge1"]
+
+[ext_resource type="Script" path="res://script/scence control room/scene_movement.gd" id="1_1dmt8"]
+[ext_resource type="Texture2D" uid="uid://c284ol5tviprw" path="res://game assets/bg/test.png" id="2_oihki"]
+[ext_resource type="PackedScene" uid="uid://dgrpctaq6mq6g" path="res://scenes/tree.tscn" id="3_oihki"]
+
+[node name="test_chunk 01" type="Node2D"]
+script = ExtResource("1_1dmt8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2_oihki")
+
+[node name="connection point" type="Node2D" parent="."]
+position = Vector2(1920, 0)
+
+[node name="tree" parent="." instance=ExtResource("3_oihki")]
+position = Vector2(713, 541)
+
+[node name="tree2" parent="." instance=ExtResource("3_oihki")]
+position = Vector2(1510, 541)

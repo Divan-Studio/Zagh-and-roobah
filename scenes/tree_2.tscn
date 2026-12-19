@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bi5u5f63qg061"]
+
+[ext_resource type="Script" path="res://script/static_objects.gd" id="1_wmt7p"]
+[ext_resource type="Texture2D" uid="uid://d1g0ewa2ae2be" path="res://game assets/static objects/trees/trees/2/2_2.png" id="2_rokvb"]
+[ext_resource type="Texture2D" uid="uid://4cbauvr1dxgx" path="res://game assets/static objects/trees/trees/2/2_1.png" id="3_w7snq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrm5o"]
+size = Vector2(105, 105.5)
+
+[node name="tree 2" type="Area2D"]
+script = ExtResource("1_wmt7p")
+
+[node name="Back" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("2_rokvb")
+
+[node name="Front" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("3_w7snq")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-162, 290, -155, 212, -129, 169, -5, 120, 21, 77, 44, 4, 54, -211, 52, -324, 49, -396, -92, -412, -79, -486, -13, -547, 83, -571, 176, -539, 205, -470, 205, -413, 69, -401, 73, -136, 72, 48, 61, 159, 36, 212, -14, 251, -65, 298)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-120, 563.25)
+shape = SubResource("RectangleShape2D_yrm5o")
+
+[node name="EffectPoint" type="Marker2D" parent="."]
+position = Vector2(64, -406)

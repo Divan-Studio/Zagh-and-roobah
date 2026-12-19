@@ -1,0 +1,211 @@
+[gd_scene load_steps=37 format=3 uid="uid://ntj0i4n4pfbn"]
+
+[ext_resource type="Texture2D" uid="uid://cbkp1eaostnwr" path="res://game assets/effects/zagh/dash effect/2/front/frame0000.png" id="1_6ei81"]
+[ext_resource type="Texture2D" uid="uid://yhnkqo1ckdve" path="res://game assets/effects/zagh/dash effect/2/back/frame0000.png" id="1_vpxbb"]
+[ext_resource type="Texture2D" uid="uid://b6wog3oqqrm6d" path="res://game assets/effects/zagh/dash effect/2/back/frame0001.png" id="2_3n4rw"]
+[ext_resource type="Texture2D" uid="uid://2bu7xwi23i45" path="res://game assets/effects/zagh/dash effect/frame0000.png" id="2_ckorg"]
+[ext_resource type="Texture2D" uid="uid://h5rkn37mu5lq" path="res://game assets/effects/zagh/dash effect/2/front/frame0001.png" id="2_j606i"]
+[ext_resource type="Texture2D" uid="uid://bbdw5xygy142c" path="res://game assets/effects/zagh/dash effect/frame0001.png" id="3_dvwq5"]
+[ext_resource type="Texture2D" uid="uid://bsfojpqh31ywv" path="res://game assets/effects/zagh/dash effect/2/front/frame0002.png" id="3_lbonx"]
+[ext_resource type="Texture2D" uid="uid://dtql0lajfdg3a" path="res://game assets/effects/zagh/dash effect/2/back/frame0002.png" id="3_wof4b"]
+[ext_resource type="Texture2D" uid="uid://d2515sjwcn47n" path="res://game assets/effects/zagh/dash effect/2/front/frame0003.png" id="4_8yok6"]
+[ext_resource type="Texture2D" uid="uid://c3wlgjrhhohls" path="res://game assets/effects/zagh/dash effect/2/back/frame0003.png" id="4_fd6i4"]
+[ext_resource type="Texture2D" uid="uid://rscf6p470lbf" path="res://game assets/effects/zagh/dash effect/frame0002.png" id="4_kg1jw"]
+[ext_resource type="Texture2D" uid="uid://bkuam52i2mp67" path="res://game assets/effects/zagh/dash effect/2/back/frame0004.png" id="5_4hdv4"]
+[ext_resource type="Texture2D" uid="uid://cd1iipej1clhi" path="res://game assets/effects/zagh/dash effect/frame0003.png" id="5_5i1l7"]
+[ext_resource type="Texture2D" uid="uid://1wyjjo64sve5" path="res://game assets/effects/zagh/dash effect/2/front/frame0004.png" id="5_20u0k"]
+[ext_resource type="Texture2D" uid="uid://wochr3fou057" path="res://game assets/effects/zagh/dash effect/2/back/frame0005.png" id="6_cswtq"]
+[ext_resource type="Texture2D" uid="uid://dpbrwk1lkub0m" path="res://game assets/effects/zagh/dash effect/frame0004.png" id="6_dmeyh"]
+[ext_resource type="Texture2D" uid="uid://criu8crer6w0s" path="res://game assets/effects/zagh/dash effect/2/front/frame0005.png" id="6_q3bdp"]
+[ext_resource type="Texture2D" uid="uid://c06ha05vp3pny" path="res://game assets/effects/zagh/dash effect/2/front/frame0006.png" id="7_3rl14"]
+[ext_resource type="Texture2D" uid="uid://d0ihq5uvdw56f" path="res://game assets/effects/zagh/dash effect/2/front/frame0007.png" id="8_adj68"]
+[ext_resource type="Texture2D" uid="uid://kqrnh1lxlwgl" path="res://game assets/effects/zagh/dash effect/2/front/frame0008.png" id="9_ldmwl"]
+[ext_resource type="Texture2D" uid="uid://c4skt2vbncm7r" path="res://game assets/effects/zagh/dash_par/frame0000.png" id="21_ioh0l"]
+[ext_resource type="Texture2D" uid="uid://b748pnhefaj50" path="res://game assets/effects/zagh/dash_par/frame0001.png" id="22_mva3i"]
+[ext_resource type="Texture2D" uid="uid://cpt58sa00pbwd" path="res://game assets/effects/zagh/dash_par/frame0002.png" id="23_vvmkb"]
+[ext_resource type="Texture2D" uid="uid://dhcnfo3cu6q15" path="res://game assets/effects/zagh/dash_par/frame0003.png" id="24_owhb1"]
+[ext_resource type="Texture2D" uid="uid://b68s6rj6ro228" path="res://game assets/effects/zagh/dash_par/frame0004.png" id="25_iltni"]
+[ext_resource type="Texture2D" uid="uid://pohpn278yja6" path="res://game assets/effects/zagh/dash_par/frame0005.png" id="26_h1et1"]
+[ext_resource type="Texture2D" uid="uid://rhbm5r1d3d2h" path="res://game assets/effects/zagh/dash_par/frame0006.png" id="27_nkex0"]
+[ext_resource type="Texture2D" uid="uid://d2ikdadpqn4xg" path="res://game assets/effects/zagh/dash_par/frame0007.png" id="28_t3hxe"]
+[ext_resource type="Texture2D" uid="uid://gg4sw6ygjkrw" path="res://game assets/effects/zagh/dash_par/frame0008.png" id="29_j5jrq"]
+[ext_resource type="Texture2D" uid="uid://b6ui1ses5vmdb" path="res://game assets/effects/zagh/dash_par/frame0009.png" id="30_p08q6"]
+[ext_resource type="Texture2D" uid="uid://mtf6rosg68v3" path="res://game assets/effects/zagh/dash_par/frame0010.png" id="31_bmgkl"]
+[ext_resource type="Texture2D" uid="uid://dtgjgkgiwbtjd" path="res://game assets/effects/zagh/dash_par/frame0011.png" id="32_t17j5"]
+[ext_resource type="Texture2D" uid="uid://c0u8cofwm8rel" path="res://game assets/effects/zagh/dash_par/frame0012.png" id="33_0aemg"]
+
+[sub_resource type="GDScript" id="GDScript_m5qfq"]
+script/source = "extends Node2D
+
+@onready var wind: AnimatedSprite2D = $wind
+@onready var par: AnimatedSprite2D = $par
+
+signal showing
+
+func _ready():
+	hide()
+	wind.hide()
+	showing.connect(_show)
+	wind.animation_finished.connect(_wind_end)
+	par.animation_finished.connect(_par_end)
+
+func _show():
+	var player: CharacterBody2D = $\"../Player\"
+	var dash_dir = Input.get_axis(\"left\", \"right\")
+	dash_dir = 1 if dash_dir >= 0 else -1
+	global_position = player.global_position + (Vector2(-100 , 0) * dash_dir)
+	scale.x = dash_dir
+	wind.frame = 0
+	par.frame = 0
+	par.play(\"default\")
+	wind.play(\"dash_effect\")
+	wind.show()
+	show()
+
+func _wind_end():
+	wind.hide()
+
+func _par_end():
+	hide()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ystwy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_ioh0l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_mva3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_vvmkb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_owhb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_iltni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_h1et1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_nkex0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_t3hxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_j5jrq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_p08q6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_bmgkl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_t17j5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_0aemg")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fauod"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vpxbb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3n4rw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wof4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fd6i4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4hdv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cswtq")
+}],
+"loop": false,
+"name": &"dash_effect",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ckorg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dvwq5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kg1jw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5i1l7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dmeyh")
+}],
+"loop": false,
+"name": &"dash_effect2",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6ei81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_j606i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lbonx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8yok6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_20u0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_q3bdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3rl14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_adj68")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ldmwl")
+}],
+"loop": false,
+"name": &"dash_effect3",
+"speed": 12.0
+}]
+
+[node name="dash_effect" type="Node2D"]
+script = SubResource("GDScript_m5qfq")
+
+[node name="par" type="AnimatedSprite2D" parent="."]
+position = Vector2(-162, -9)
+scale = Vector2(0.932807, 0.932807)
+sprite_frames = SubResource("SpriteFrames_ystwy")
+autoplay = "default"
+
+[node name="wind" type="AnimatedSprite2D" parent="."]
+position = Vector2(-34, 10)
+scale = Vector2(0.745845, 0.745845)
+sprite_frames = SubResource("SpriteFrames_fauod")
+animation = &"dash_effect"
+autoplay = "dash_effect"

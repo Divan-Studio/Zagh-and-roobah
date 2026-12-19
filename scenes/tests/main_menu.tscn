@@ -1,0 +1,381 @@
+[gd_scene load_steps=22 format=3 uid="uid://c4i0yv1npuy24"]
+
+[ext_resource type="Texture2D" uid="uid://bjit6vpjm34yu" path="res://game assets/ui/player controls/fly.png" id="1_rqx0l"]
+[ext_resource type="Texture2D" uid="uid://bekl81584u72a" path="res://game assets/ui/player controls/fly_pressed.png" id="2_g5u8f"]
+[ext_resource type="BitMap" uid="uid://b2nruewkw6fbn" path="res://game assets/ui/player controls/fly_mask.png" id="3_g5u8f"]
+[ext_resource type="Texture2D" uid="uid://kc5c3ueh0m1l" path="res://game assets/ui/player controls/dash.png" id="4_vlryf"]
+[ext_resource type="Texture2D" uid="uid://dkgie08ag77k6" path="res://game assets/ui/player controls/dash_pressed.png" id="5_2tvh0"]
+[ext_resource type="BitMap" uid="uid://cgb8v83i38fc6" path="res://game assets/ui/player controls/dash_mask.png" id="6_73evx"]
+[ext_resource type="Texture2D" uid="uid://cmoxeupgrmtuv" path="res://game assets/ui/player controls/right.png" id="7_mdrrp"]
+[ext_resource type="Texture2D" uid="uid://cdrsfmvxnexbd" path="res://game assets/ui/player controls/right_pressed.png" id="8_lk8we"]
+[ext_resource type="BitMap" uid="uid://dem6pbiwnsgjj" path="res://game assets/ui/player controls/right_mask.png" id="9_w8c15"]
+[ext_resource type="AudioStream" uid="uid://cxp00nal8tvon" path="res://audio/ff90fdaf66a74633a306b14784de4889.mp3" id="10_mdrrp"]
+[ext_resource type="AudioStream" uid="uid://cg0ay2rvnd0bp" path="res://audio/notify.wav" id="11_lk8we"]
+[ext_resource type="PackedScene" uid="uid://cxykfet5i4e7d" path="res://scenes/settings_panel.tscn" id="12_w8c15"]
+
+[sub_resource type="GDScript" id="GDScript_q0xn0"]
+script/source = "extends Control
+
+@onready var master_bus := AudioServer.get_bus_index(\"Master\")
+@onready var music_bus := AudioServer.get_bus_index(\"Music\")
+
+# گره‌ها رو مستقیم بگیر
+@onready var master_slider := $SettingsPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer/MasterVolumeSlider
+@onready var music_slider := $SettingsPanel/CenterContainer/PanelContainer/VBoxContainer/HBoxContainer2/MusicVolumeSlider
+
+# دکمه‌های منو
+@onready var play_btn := $SafeMargins/CenterContainer/MenuLayout/PlayButton
+@onready var options_btn := $SafeMargins/CenterContainer/MenuLayout/OptionButton
+@onready var quit_btn := $SafeMargins/CenterContainer/MenuLayout/ExitButton
+
+func _ready():
+	get_tree().paused = false
+	$SettingsPanel/CenterContainer/PanelContainer/VBoxContainer/BackButton.connect(\"pressed\", _on_BackButton_pressed)
+	var panel = $SettingsPanel
+	panel.visible = false
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	$MenuAnimation.play(\"fade_in\")
+	load_settings()
+
+func _on_play_button_pressed():
+	GameManager.go_to_level(1)
+	$MenuAnimation.play(\"fade_out\")
+	await $MenuAnimation.animation_finished
+
+func _on_play_button_2_pressed():
+	GameManager.go_to_level(2)
+
+func _on_option_button_pressed():
+	$AudioStreamPlayer2D.play()
+	$AnimationPlayer.play(\"Options_fade_in\")
+	
+	# باز کردن پنل
+	var panel = $SettingsPanel
+	panel.visible = true
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	
+	# غیرفعال کردن دکمه‌های منو
+	play_btn.disabled = true
+	options_btn.disabled = true
+	quit_btn.disabled = true
+
+func _on_BackButton_pressed():
+	$AnimationPlayer.play(\"Options_fade_out\")
+	
+	# بستن پنل
+	var panel = $SettingsPanel
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	# فعال کردن دوباره دکمه‌های منو
+	play_btn.disabled = false
+	options_btn.disabled = false
+	quit_btn.disabled = false
+	
+	save_setting()
+
+func _on_exit_button_pressed():
+	print(\"👍\")
+
+func _notification(what):
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if $SettingsPanel.visible:
+			_on_BackButton_pressed()
+		else:
+			get_tree().quit()
+
+func _on_master_volume_slider_value_changed(value: float):
+	var linear := value / 100.0
+	AudioServer.set_bus_volume_db(master_bus, linear_to_db(linear))
+
+func _on_music_volume_slider_value_changed(value: float):
+	var linear := value / 100.0
+	AudioServer.set_bus_volume_db(music_bus, linear_to_db(linear))
+
+func save_setting():
+	var config = ConfigFile.new()
+	config.set_value(\"audio\", \"music_volume\", music_slider.value)
+	config.set_value(\"audio\", \"master_volume\", master_slider.value)
+	config.save(\"user://settings.cfg\")
+
+func load_settings():
+	var config = ConfigFile.new()
+	var err = config.load(\"user://settings.cfg\")
+	
+	var master_vol = 80.0
+	var music_vol = 70.0
+	
+	if err == OK:
+		master_vol = config.get_value(\"audio\", \"master_volume\", master_vol)
+		music_vol = config.get_value(\"audio\", \"music_volume\", music_vol)
+	
+	# تنظیم busها
+	AudioServer.set_bus_volume_db(master_bus, linear_to_db(master_vol / 100.0))
+	AudioServer.set_bus_volume_db(music_bus, linear_to_db(music_vol / 100.0))
+	
+	# تنظیم اسلایدرها
+	master_slider.value = master_vol
+	music_slider.value = music_vol
+"
+
+[sub_resource type="Animation" id="Animation_mdrrp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SafeMargins:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SafeMargins:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_73evx"]
+resource_name = "fade_in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SafeMargins:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-2.73208, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SafeMargins:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-4, 1),
+"update": 0,
+"values": [Vector2(0, -50), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lk8we"]
+resource_name = "fade_out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SafeMargins:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-3.24901, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SafeMargins:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(-3.36358, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 37)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lk8we"]
+_data = {
+"RESET": SubResource("Animation_mdrrp"),
+"fade_in": SubResource("Animation_73evx"),
+"fade_out": SubResource("Animation_lk8we")
+}
+
+[sub_resource type="Animation" id="Animation_w8c15"]
+resource_name = "Options_fade_in"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SettingsPanel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(-3.13834, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_q368d"]
+resource_name = "Options_fade_out"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SettingsPanel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(-3.13834, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SettingsPanel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_8hbba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SettingsPanel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SettingsPanel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tpvp3"]
+_data = {
+"Options_fade_in": SubResource("Animation_w8c15"),
+"Options_fade_out": SubResource("Animation_q368d"),
+"RESET": SubResource("Animation_8hbba")
+}
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_q0xn0")
+
+[node name="SafeMargins" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 60
+
+[node name="CenterContainer" type="CenterContainer" parent="SafeMargins"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+use_top_left = true
+
+[node name="MenuLayout" type="VBoxContainer" parent="SafeMargins/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PlayButton" type="TextureButton" parent="SafeMargins/CenterContainer/MenuLayout"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rqx0l")
+texture_pressed = ExtResource("2_g5u8f")
+texture_click_mask = ExtResource("3_g5u8f")
+stretch_mode = 3
+
+[node name="PlayButton2" type="TextureButton" parent="SafeMargins/CenterContainer/MenuLayout"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_rqx0l")
+texture_pressed = ExtResource("2_g5u8f")
+texture_click_mask = ExtResource("3_g5u8f")
+stretch_mode = 3
+
+[node name="OptionButton" type="TextureButton" parent="SafeMargins/CenterContainer/MenuLayout"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_vlryf")
+texture_pressed = ExtResource("5_2tvh0")
+texture_click_mask = ExtResource("6_73evx")
+stretch_mode = 3
+
+[node name="ExitButton" type="TextureButton" parent="SafeMargins/CenterContainer/MenuLayout"]
+custom_minimum_size = Vector2(250, 80)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_mdrrp")
+texture_pressed = ExtResource("8_lk8we")
+texture_click_mask = ExtResource("9_w8c15")
+stretch_mode = 3
+
+[node name="MenuAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lk8we")
+}
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_mdrrp")
+volume_db = 4.202
+autoplay = true
+bus = &"Music"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_lk8we")
+
+[node name="SettingsPanel" parent="." instance=ExtResource("12_w8c15")]
+layout_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_tpvp3")
+}
+
+[connection signal="pressed" from="SafeMargins/CenterContainer/MenuLayout/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="SafeMargins/CenterContainer/MenuLayout/PlayButton2" to="." method="_on_play_button_2_pressed"]
+[connection signal="pressed" from="SafeMargins/CenterContainer/MenuLayout/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="SafeMargins/CenterContainer/MenuLayout/ExitButton" to="." method="_on_exit_button_pressed"]

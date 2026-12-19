@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmhkehfdcqa2n"]
+
+[ext_resource type="Script" path="res://script/scence control room/scene_movement.gd" id="1_s0oph"]
+[ext_resource type="Texture2D" uid="uid://c284ol5tviprw" path="res://game assets/bg/test.png" id="2_vnesr"]
+[ext_resource type="PackedScene" uid="uid://bi5u5f63qg061" path="res://scenes/tree_2.tscn" id="3_8kneq"]
+[ext_resource type="PackedScene" uid="uid://dgrpctaq6mq6g" path="res://scenes/tree.tscn" id="4_25023"]
+
+[node name="test_chunk 01" type="Node2D"]
+script = ExtResource("1_s0oph")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("2_vnesr")
+flip_h = true
+
+[node name="connection point" type="Node2D" parent="."]
+position = Vector2(1920, 0)
+
+[node name="tree 2" parent="." instance=ExtResource("3_8kneq")]
+position = Vector2(565, 548)
+
+[node name="tree" parent="." instance=ExtResource("4_25023")]
+position = Vector2(1625, 540)

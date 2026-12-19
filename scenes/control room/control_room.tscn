@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dglie0le0lj5t"]
+
+[ext_resource type="Script" uid="uid://b8k56nhofhr6x" path="res://script/main_controller.gd" id="1_0sme6"]
+[ext_resource type="Script" uid="uid://dx5kfowp586to" path="res://script/scence control room/control_room.gd" id="1_80m0j"]
+[ext_resource type="PackedScene" uid="uid://c0wu5gy3vd6uo" path="res://scenes/zagh.tscn" id="2_woye3"]
+
+[node name="control_room" type="Node2D"]
+script = ExtResource("1_0sme6")
+
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("1_80m0j")
+
+[node name="Node2D2" type="Node2D" parent="."]
+
+[node name="Player" parent="Node2D2" instance=ExtResource("2_woye3")]
+position = Vector2(235, 391)
+scale = Vector2(2.55, 2.55)

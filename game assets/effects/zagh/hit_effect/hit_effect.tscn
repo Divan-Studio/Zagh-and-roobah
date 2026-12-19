@@ -1,0 +1,92 @@
+[gd_scene load_steps=18 format=3 uid="uid://b2m56ru13xohj"]
+
+[ext_resource type="Script" path="res://script/hit_effect.gd" id="1_wrk0o"]
+[ext_resource type="Texture2D" uid="uid://dnk3nhu2oj5sl" path="res://game assets/effects/zagh/hit_effect/frame0000.png" id="2_ih28h"]
+[ext_resource type="Texture2D" uid="uid://po3ajsnhlcd7" path="res://game assets/effects/zagh/hit_effect/frame0001.png" id="3_cx67k"]
+[ext_resource type="Texture2D" uid="uid://2jtt2340hk2v" path="res://game assets/effects/zagh/hit_effect/frame0002.png" id="4_3siw5"]
+[ext_resource type="Texture2D" uid="uid://dm4xvrg4edqag" path="res://game assets/effects/zagh/hit_effect/frame0003.png" id="5_gudnw"]
+[ext_resource type="Texture2D" uid="uid://btb0qfbxuom5o" path="res://game assets/effects/zagh/hit_effect/frame0004.png" id="6_nl5kq"]
+[ext_resource type="Texture2D" uid="uid://b4x1fg3sp3h6u" path="res://game assets/effects/zagh/hit_effect/par/frame0000.png" id="7_lwsqh"]
+[ext_resource type="Texture2D" uid="uid://cs641d3gw6gps" path="res://game assets/effects/zagh/hit_effect/par/frame0001.png" id="8_omxm6"]
+[ext_resource type="Texture2D" uid="uid://babixohshykcd" path="res://game assets/effects/zagh/hit_effect/par/frame0002.png" id="9_npumu"]
+[ext_resource type="Texture2D" uid="uid://bs0c2wp2gojsg" path="res://game assets/effects/zagh/hit_effect/par/frame0003.png" id="10_qv6lw"]
+[ext_resource type="Texture2D" uid="uid://dqbjmxfumwj6o" path="res://game assets/effects/zagh/hit_effect/par/frame0004.png" id="11_lq6dk"]
+[ext_resource type="Texture2D" uid="uid://b3udpjjdemp8g" path="res://game assets/effects/zagh/hit_effect/par/frame0005.png" id="12_jt6l8"]
+[ext_resource type="Texture2D" uid="uid://cm73vfg3svr2w" path="res://game assets/effects/zagh/hit_effect/par/frame0006.png" id="13_yjpsc"]
+[ext_resource type="Texture2D" uid="uid://bbwrcsi51jeju" path="res://game assets/effects/zagh/hit_effect/par/frame0007.png" id="14_bsktw"]
+[ext_resource type="Texture2D" uid="uid://61p2dxnu5o70" path="res://game assets/effects/zagh/hit_effect/par/frame0008.png" id="15_87qxf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xmc86"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_lwsqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_omxm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_npumu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_qv6lw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_lq6dk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jt6l8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_yjpsc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_bsktw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_87qxf")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_opcbi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ih28h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cx67k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3siw5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gudnw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nl5kq")
+}],
+"loop": false,
+"name": &"Effect",
+"speed": 12.0
+}]
+
+[node name="HitEffect" type="Node2D"]
+script = ExtResource("1_wrk0o")
+
+[node name="Par" type="AnimatedSprite2D" parent="."]
+visible = false
+scale = Vector2(1.432, 1.432)
+sprite_frames = SubResource("SpriteFrames_xmc86")
+autoplay = "default"
+
+[node name="Effect" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_opcbi")
+animation = &"Effect"
+autoplay = "Effect"
+
+[connection signal="animation_finished" from="Par" to="." method="_on_par_animation_finished"]
+[connection signal="animation_finished" from="Effect" to="." method="_on_effect_animation_finished"]

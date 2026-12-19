@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b54qvwcocpd5i"]
+
+[ext_resource type="PackedScene" uid="uid://c0wu5gy3vd6uo" path="res://scenes/zagh.tscn" id="1_lu2vy"]
+[ext_resource type="PackedScene" uid="uid://bfgxnlr3tawj0" path="res://scenes/moving objects/fasl1/shahin_indicator.tscn" id="3_miwj0"]
+[ext_resource type="Script" uid="uid://ph35g6yk8mqo" path="res://script/shahin_spawner.gd" id="4_8a1um"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_lu2vy")]
+position = Vector2(151, 597)
+scale = Vector2(2.5, 2.5)
+
+[node name="shahin spawner" type="Node2D" parent="."]
+script = ExtResource("4_8a1um")
+
+[node name="shahin indicator" parent="." instance=ExtResource("3_miwj0")]
+position = Vector2(1927, 807)
+
+[connection signal="shahin_come" from="shahin spawner" to="shahin spawner" method="_on_shahin_come"]
