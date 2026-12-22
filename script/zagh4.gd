@@ -21,15 +21,25 @@ var invincible = false
 enum State {fly , dash, death, hit}
 var state = State.fly
 
-var jump_speed = -325 * 2.3
-var gravity = 700 * 3
+@export var jump_speed = -325 * 2.3
+@export var gravity = 700 * 3
 
 var move_speed = 400 * 2
-var acceleration = 2000
+@export var acceleration = 1000
 
 var current_animation: String
 var next_animtion: String
 var death_fall = false
+
+# --- attack ---
+@export var attack_cooldown = 0.35
+@export var attack_duration = 0.15
+@export var attack_damage = 1
+# این دو تا در scale پرنده (2.8) ضرب میشن
+@export var attack_size = Vector2(50, 42)
+@export var attack_offset = Vector2(50,0)
+@export_flags_2d_physics var attack_mask: int = 0xFFFFFFFF
+var attack_cooldown_timer = 0.0
 
 signal death
 
@@ -42,7 +52,12 @@ func _ready():
 	player_anim.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta):
-	
+	if attack_cooldown_timer > 0:
+		attack_cooldown_timer -= delta
+	if Input.is_action_just_pressed("attack") and attack_cooldown_timer <= 0:
+		if state == State.fly or state == State.dash:
+			attack_action()
+
 	match state:
 		State.death:
 			emit_signal("death")
@@ -63,7 +78,7 @@ func _physics_process(delta):
 func fly_state(delta):
 	max_height = get_viewport_rect().size.y - 100
 	#apply gravity
-	if velocity.y < 450 * 1.7 and (max_height > global_position.y):
+	if velocity.y < 1000 and (max_height > global_position.y):
 		velocity.y += gravity * delta
 	else:
 		if velocity.y > 0:
@@ -75,7 +90,7 @@ func fly_state(delta):
 	#horizontal control
 	var dir = Input.get_axis("left","right")
 	velocity.x = move_toward(velocity.x , move_speed * dir , acceleration * delta)
-	
+
 	#flap
 	if Input.is_action_just_pressed("jump") and position.y > 100:
 		change_animation("Fly")
@@ -87,6 +102,56 @@ func fly_state(delta):
 		dash_effect()
 	if dash_cooldown_timer > 0 :
 		dash_cooldown_timer -= delta
+
+func attack_action():
+	attack_cooldown_timer = attack_cooldown
+
+	# باکس اتک جلوی پرنده (سمت راست)
+	var area := Area2D.new()
+	area.position = attack_offset
+	area.collision_layer = 0
+	area.collision_mask = attack_mask
+
+	var shape := CollisionShape2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = attack_size
+	shape.shape = rect
+	area.add_child(shape)
+
+	var already_hit = []
+	area.body_entered.connect(_on_attack_hit.bind(already_hit))
+	area.area_entered.connect(_on_attack_hit.bind(already_hit))
+
+	var slash := create_slash_effect()
+	area.add_child(slash)
+	add_child(area)
+
+	# افکت بزرگ و محو میشه، بعد کل باکس پاک میشه
+	var tween := area.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(slash, "scale", Vector2(1.2, 1.2), attack_duration).set_ease(Tween.EASE_OUT)
+	tween.tween_property(slash, "modulate:a", 0.0, attack_duration).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(area.queue_free)
+
+func create_slash_effect() -> Polygon2D:
+	# یه هلال ساده به عنوان پروتوتایپ
+	var slash := Polygon2D.new()
+	slash.polygon = PackedVector2Array([
+		Vector2(-6, -16), Vector2(6, -11), Vector2(12, 0), Vector2(6, 11),
+		Vector2(-6, 16), Vector2(2, 7), Vector2(5, 0), Vector2(2, -7)
+	])
+	slash.color = Color(1.0, 0.95, 0.6)
+	slash.scale = Vector2(3, 3)
+	slash.z_index = 10
+	return slash
+
+func _on_attack_hit(target: Node, already_hit: Array):
+	if target == self or target in already_hit:
+		return
+	already_hit.append(target)
+	if target.has_method("take_hit"):
+		target.take_hit(attack_damage)
+		GameManager.camera_shake(0.1, 5.0)
 
 func dash_action():
 	state = State.dash
@@ -111,8 +176,6 @@ func dash_state(delta):
 
 func _on_death():
 	if is_dead:
-		
-		
 		return
 	is_dead = true
 	change_animation("Death")
@@ -150,8 +213,8 @@ func hit_effect():
 	effect_id.global_position = global_position
 	effect_id.z_index = 50
 	effect_id.scale /= 1.5
-	$"../CanvasLayer/AnimationPlayer".play("hit_effect")
-	$"../CanvasLayer".show()
+#	$"../CanvasLayer/AnimationPlayer".play("hit_effect")
+#	$"../CanvasLayer".show()
 	get_tree().paused = true
 	await get_tree().create_timer(0.2).timeout
 	get_tree().paused = false
@@ -177,7 +240,6 @@ func extra_death():
 
 func dash_effect():
 	dash_effect_signal.emit_signal("showing")
-	pass
 
 func _on_animation_finished():
 	change_animation(next_animtion)

@@ -44,11 +44,11 @@
 [ext_resource type="Texture2D" uid="uid://cjfqpydepoaah" path="res://game assets/zagh/f_dash/3/234340007.png" id="33_nfy0m"]
 [ext_resource type="Texture2D" uid="uid://1gt3vmkuocrn" path="res://game assets/zagh/f_dash/3/234340008.png" id="34_mnug5"]
 [ext_resource type="Texture2D" uid="uid://dyn1fy054kf2v" path="res://game assets/zagh/f_dash/3/234340009.png" id="35_2f2oe"]
-[ext_resource type="Texture2D" uid="uid://cdjksdhkid0vd" path="res://game assets/zagh/hit/4454760002.png" id="45_1uysc"]
-[ext_resource type="Texture2D" uid="uid://b5y3cfidkvocf" path="res://game assets/zagh/hit/4454760003.png" id="46_bqttl"]
-[ext_resource type="Texture2D" uid="uid://bkobunu6h8ho4" path="res://game assets/zagh/hit/4454760004.png" id="47_2f23o"]
-[ext_resource type="Texture2D" uid="uid://bthkv732y7r8y" path="res://game assets/zagh/hit/4454760005.png" id="48_ned0l"]
-[ext_resource type="Texture2D" uid="uid://bgef31kautch4" path="res://game assets/zagh/hit/4454760006.png" id="49_1gr4n"]
+[ext_resource type="Texture2D" uid="uid://cdjksdhkid0vd" path="res://game assets/zagh/HIT/4454760002.png" id="45_1uysc"]
+[ext_resource type="Texture2D" uid="uid://b5y3cfidkvocf" path="res://game assets/zagh/HIT/4454760003.png" id="46_bqttl"]
+[ext_resource type="Texture2D" uid="uid://bkobunu6h8ho4" path="res://game assets/zagh/HIT/4454760004.png" id="47_2f23o"]
+[ext_resource type="Texture2D" uid="uid://bthkv732y7r8y" path="res://game assets/zagh/HIT/4454760005.png" id="48_ned0l"]
+[ext_resource type="Texture2D" uid="uid://bgef31kautch4" path="res://game assets/zagh/HIT/4454760006.png" id="49_1gr4n"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es7fa"]
 animations = [{
@@ -226,16 +226,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": null
-}, {
-"duration": 1.0,
-"texture": null
+"texture": ExtResource("5_uc1o5")
 }],
 "loop": false,
 "name": &"Idle",
@@ -289,9 +280,7 @@ script = ExtResource("1_ltp8s")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.166165, 0.166165)
 sprite_frames = SubResource("SpriteFrames_es7fa")
-animation = &"Idle"
-frame = 3
-frame_progress = 1.0
+animation = &"F_dash"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(1, 1)
@@ -300,5 +289,5 @@ shape = SubResource("CapsuleShape2D_cut0m")
 
 [node name="InvincibleAnim" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_yso43")
+&"": SubResource("AnimationLibrary_yso43")
 }

@@ -65,7 +65,7 @@ func reset_health():
 	emit_signal("health_changed", current_health, max_health)
 
 func camera_shake(duration: float, strength: float):
-	camera = get_tree().get_first_node_in_group("camera")
+	camera = get_tree().root.find_child("camera", true, false)
 	var original_pos = camera.position
 	var elapsed = 0.0
 	while elapsed < duration:
