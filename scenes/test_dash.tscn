@@ -1,10 +1,12 @@
 [gd_scene load_steps=5 format=3 uid="uid://dqh5mevx0pm2w"]
 
-[ext_resource type="Script" path="res://script/dash_test.gd" id="1_eto8w"]
-[ext_resource type="Texture2D" uid="uid://cjsb6nfregpty" path="res://icon.svg" id="3_eajsj"]
-[ext_resource type="Texture2D" uid="uid://7hx6xvqqgxm4" path="res://game assets/zagh/Idle/Idle.png" id="3_nbdvx"]
+[ext_resource type="Script" uid="uid://wdcw2jm16cda" path="res://script/dash_test.gd" id="1_eto8w"]
+[ext_resource type="Texture2D" uid="uid://sigxdag82dt5" path="res://icon.svg" id="3_eajsj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nbdvx"]
+
+[sub_resource type="Resource" id="Resource_eto8w"]
+metadata/__load_path__ = "res://game assets/zagh/Idle/Idle.png"
 
 [node name="Node2D" type="Node2D"]
 
@@ -24,4 +26,4 @@ shape = SubResource("CircleShape2D_nbdvx")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 scale = Vector2(0.454334, 0.454334)
-texture = ExtResource("3_nbdvx")
+texture = SubResource("Resource_eto8w")

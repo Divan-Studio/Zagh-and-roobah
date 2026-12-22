@@ -1,14 +1,14 @@
 [gd_scene load_steps=11 format=3 uid="uid://bfgxnlr3tawj0"]
 
-[ext_resource type="Texture2D" uid="uid://d2gh74ia8xigl" path="res://game assets/moving objects/shahin/indicator/1.png" id="1_4p2k8"]
-[ext_resource type="Script" path="res://script/shahin_indicator.gd" id="1_ff6s8"]
-[ext_resource type="Texture2D" uid="uid://bk3vyelprah6g" path="res://game assets/moving objects/shahin/indicator/2.png" id="2_ff6s8"]
-[ext_resource type="Texture2D" uid="uid://b3b4gykfudekb" path="res://game assets/moving objects/shahin/indicator/3.png" id="3_f8eaf"]
-[ext_resource type="Texture2D" uid="uid://bs1pbe1hfv337" path="res://game assets/moving objects/shahin/indicator/4.png" id="4_yq8vo"]
-[ext_resource type="Texture2D" uid="uid://bkh6gr66m33jq" path="res://game assets/moving objects/shahin/indicator/5.png" id="5_p18yw"]
-[ext_resource type="Texture2D" uid="uid://2q8il5i5h8ud" path="res://game assets/moving objects/shahin/indicator/6.png" id="6_ww8pi"]
-[ext_resource type="Texture2D" uid="uid://cdyaofd8y0irh" path="res://game assets/moving objects/shahin/indicator/7.png" id="7_wfahs"]
-[ext_resource type="Texture2D" uid="uid://dhaetm2poqutf" path="res://game assets/moving objects/shahin/indicator/8.png" id="8_cihrg"]
+[ext_resource type="Texture2D" uid="uid://j84myy6fympj" path="res://game assets/moving objects/shahin/indicator/1.png" id="1_4p2k8"]
+[ext_resource type="Script" uid="uid://bt4egfuqq15w3" path="res://script/shahin_indicator.gd" id="1_ff6s8"]
+[ext_resource type="Texture2D" uid="uid://scew8ljspq7h" path="res://game assets/moving objects/shahin/indicator/2.png" id="2_ff6s8"]
+[ext_resource type="Texture2D" uid="uid://dqa6shuea2k25" path="res://game assets/moving objects/shahin/indicator/3.png" id="3_f8eaf"]
+[ext_resource type="Texture2D" uid="uid://covb8skpjmmct" path="res://game assets/moving objects/shahin/indicator/4.png" id="4_yq8vo"]
+[ext_resource type="Texture2D" uid="uid://clokeyw4kqr67" path="res://game assets/moving objects/shahin/indicator/5.png" id="5_p18yw"]
+[ext_resource type="Texture2D" uid="uid://bnbm6jmgviuvd" path="res://game assets/moving objects/shahin/indicator/6.png" id="6_ww8pi"]
+[ext_resource type="Texture2D" uid="uid://dqw1whqf4sul2" path="res://game assets/moving objects/shahin/indicator/7.png" id="7_wfahs"]
+[ext_resource type="Texture2D" uid="uid://krenio7p7lor" path="res://game assets/moving objects/shahin/indicator/8.png" id="8_cihrg"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nuqd1"]
 animations = [{

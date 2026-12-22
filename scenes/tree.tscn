@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://dgrpctaq6mq6g"]
 
-[ext_resource type="Script" path="res://script/static_objects.gd" id="1_vplca"]
-[ext_resource type="Texture2D" uid="uid://cs5357wpk24en" path="res://game assets/static objects/trees/trees/1/1_2.png" id="2_viusy"]
-[ext_resource type="Texture2D" uid="uid://dwodg81rfl4ag" path="res://game assets/static objects/trees/trees/1/1_1.png" id="3_qd6xs"]
+[ext_resource type="Script" uid="uid://dtbl5xed77mnh" path="res://script/static_objects.gd" id="1_vplca"]
+[ext_resource type="Texture2D" uid="uid://conuiyafunk85" path="res://game assets/static objects/trees/trees/1/1_2.png" id="2_viusy"]
+[ext_resource type="Texture2D" uid="uid://felyimhbs21k" path="res://game assets/static objects/trees/trees/1/1_1.png" id="3_qd6xs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vplca"]
 size = Vector2(80, 557.5)

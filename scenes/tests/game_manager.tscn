@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://ccrr12i7hjlli"]
 
-[ext_resource type="Texture2D" uid="uid://c284ol5tviprw" path="res://game assets/bg/test.png" id="1_kapy3"]
+[ext_resource type="Texture2D" uid="uid://f5rbgglx6o7x" path="res://game assets/bg/test.png" id="1_kapy3"]
 [ext_resource type="PackedScene" uid="uid://c4i0yv1npuy24" path="res://scenes/tests/main_menu.tscn" id="2_x45o5"]
 
 [sub_resource type="GDScript" id="GDScript_ig2gp"]

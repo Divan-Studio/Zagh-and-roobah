@@ -1,16 +1,16 @@
 [gd_scene load_steps=22 format=3 uid="uid://c4i0yv1npuy24"]
 
-[ext_resource type="Texture2D" uid="uid://bjit6vpjm34yu" path="res://game assets/ui/player controls/fly.png" id="1_rqx0l"]
-[ext_resource type="Texture2D" uid="uid://bekl81584u72a" path="res://game assets/ui/player controls/fly_pressed.png" id="2_g5u8f"]
-[ext_resource type="BitMap" uid="uid://b2nruewkw6fbn" path="res://game assets/ui/player controls/fly_mask.png" id="3_g5u8f"]
-[ext_resource type="Texture2D" uid="uid://kc5c3ueh0m1l" path="res://game assets/ui/player controls/dash.png" id="4_vlryf"]
-[ext_resource type="Texture2D" uid="uid://dkgie08ag77k6" path="res://game assets/ui/player controls/dash_pressed.png" id="5_2tvh0"]
-[ext_resource type="BitMap" uid="uid://cgb8v83i38fc6" path="res://game assets/ui/player controls/dash_mask.png" id="6_73evx"]
-[ext_resource type="Texture2D" uid="uid://cmoxeupgrmtuv" path="res://game assets/ui/player controls/right.png" id="7_mdrrp"]
-[ext_resource type="Texture2D" uid="uid://cdrsfmvxnexbd" path="res://game assets/ui/player controls/right_pressed.png" id="8_lk8we"]
-[ext_resource type="BitMap" uid="uid://dem6pbiwnsgjj" path="res://game assets/ui/player controls/right_mask.png" id="9_w8c15"]
-[ext_resource type="AudioStream" uid="uid://cxp00nal8tvon" path="res://audio/ff90fdaf66a74633a306b14784de4889.mp3" id="10_mdrrp"]
-[ext_resource type="AudioStream" uid="uid://cg0ay2rvnd0bp" path="res://audio/notify.wav" id="11_lk8we"]
+[ext_resource type="Texture2D" uid="uid://civ2q58didpi6" path="res://game assets/ui/player controls/fly.png" id="1_rqx0l"]
+[ext_resource type="Texture2D" uid="uid://blwcrospkjmuv" path="res://game assets/ui/player controls/fly_pressed.png" id="2_g5u8f"]
+[ext_resource type="Texture2D" uid="uid://dof0qsofr1vic" path="res://game assets/ui/player controls/fly_mask.png" id="3_g5u8f"]
+[ext_resource type="Texture2D" uid="uid://brc574x8ar6xq" path="res://game assets/ui/player controls/dash.png" id="4_vlryf"]
+[ext_resource type="Texture2D" uid="uid://bbc17ohoqdv38" path="res://game assets/ui/player controls/dash_pressed.png" id="5_2tvh0"]
+[ext_resource type="Texture2D" uid="uid://1f7lmd6nn2q3" path="res://game assets/ui/player controls/dash_mask.png" id="6_73evx"]
+[ext_resource type="Texture2D" uid="uid://k0ybtunk5btf" path="res://game assets/ui/player controls/right.png" id="7_mdrrp"]
+[ext_resource type="Texture2D" uid="uid://yq044aj71d2g" path="res://game assets/ui/player controls/right_pressed.png" id="8_lk8we"]
+[ext_resource type="Texture2D" uid="uid://cuxs7f5865q6j" path="res://game assets/ui/player controls/right_mask.png" id="9_w8c15"]
+[ext_resource type="AudioStream" uid="uid://8ndissif7i20" path="res://audio/ff90fdaf66a74633a306b14784de4889.mp3" id="10_mdrrp"]
+[ext_resource type="AudioStream" uid="uid://bvpodhc27npmh" path="res://audio/notify.wav" id="11_lk8we"]
 [ext_resource type="PackedScene" uid="uid://cxykfet5i4e7d" path="res://scenes/settings_panel.tscn" id="12_w8c15"]
 
 [sub_resource type="GDScript" id="GDScript_q0xn0"]
@@ -203,9 +203,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lk8we"]
 _data = {
-"RESET": SubResource("Animation_mdrrp"),
-"fade_in": SubResource("Animation_73evx"),
-"fade_out": SubResource("Animation_lk8we")
+&"RESET": SubResource("Animation_mdrrp"),
+&"fade_in": SubResource("Animation_73evx"),
+&"fade_out": SubResource("Animation_lk8we")
 }
 
 [sub_resource type="Animation" id="Animation_w8c15"]
@@ -281,9 +281,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tpvp3"]
 _data = {
-"Options_fade_in": SubResource("Animation_w8c15"),
-"Options_fade_out": SubResource("Animation_q368d"),
-"RESET": SubResource("Animation_8hbba")
+&"Options_fade_in": SubResource("Animation_w8c15"),
+&"Options_fade_out": SubResource("Animation_q368d"),
+&"RESET": SubResource("Animation_8hbba")
 }
 
 [node name="MainMenu" type="Control"]

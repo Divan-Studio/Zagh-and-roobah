@@ -1,13 +1,13 @@
 [gd_scene load_steps=28 format=3 uid="uid://dre004hbrykj1"]
 
-[ext_resource type="Texture2D" uid="uid://bjit6vpjm34yu" path="res://game assets/ui/player controls/fly.png" id="1_qneq4"]
-[ext_resource type="Script" path="res://script/controls/fly_touch_inpuut.gd" id="2_tu5m2"]
-[ext_resource type="Texture2D" uid="uid://kc5c3ueh0m1l" path="res://game assets/ui/player controls/dash.png" id="3_b1qkg"]
-[ext_resource type="Script" path="res://script/controls/dash_touch_input.gd" id="4_kaud0"]
-[ext_resource type="Texture2D" uid="uid://luoby2slhxad" path="res://game assets/ui/player controls/left.png" id="5_uqrrq"]
-[ext_resource type="Script" path="res://script/controls/left_touch_input.gd" id="6_dtvrv"]
-[ext_resource type="Texture2D" uid="uid://cmoxeupgrmtuv" path="res://game assets/ui/player controls/right.png" id="7_l3iq7"]
-[ext_resource type="Script" path="res://script/controls/right_touch_input.gd" id="8_c6683"]
+[ext_resource type="Texture2D" uid="uid://civ2q58didpi6" path="res://game assets/ui/player controls/fly.png" id="1_qneq4"]
+[ext_resource type="Script" uid="uid://b2tiqh6vl1f3g" path="res://script/controls/fly_touch_inpuut.gd" id="2_tu5m2"]
+[ext_resource type="Texture2D" uid="uid://brc574x8ar6xq" path="res://game assets/ui/player controls/dash.png" id="3_b1qkg"]
+[ext_resource type="Script" uid="uid://dw8y87vl6w7tl" path="res://script/controls/dash_touch_input.gd" id="4_kaud0"]
+[ext_resource type="Texture2D" uid="uid://d2wxevp0utpq3" path="res://game assets/ui/player controls/left.png" id="5_uqrrq"]
+[ext_resource type="Script" uid="uid://ov60ybfd33x8" path="res://script/controls/left_touch_input.gd" id="6_dtvrv"]
+[ext_resource type="Texture2D" uid="uid://k0ybtunk5btf" path="res://game assets/ui/player controls/right.png" id="7_l3iq7"]
+[ext_resource type="Script" uid="uid://csq5lss1piu34" path="res://script/controls/right_touch_input.gd" id="8_c6683"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uli2q"]
 radius = 180.0
@@ -106,9 +106,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xrtyr"]
 _data = {
-"RESET": SubResource("Animation_7yos8"),
-"jump_button_pressed": SubResource("Animation_7mbro"),
-"jump_button_released": SubResource("Animation_c6rvn")
+&"RESET": SubResource("Animation_7yos8"),
+&"jump_button_pressed": SubResource("Animation_7mbro"),
+&"jump_button_released": SubResource("Animation_c6rvn")
 }
 
 [sub_resource type="Animation" id="Animation_si7kk"]
@@ -168,8 +168,8 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pn65j"]
 _data = {
-"RESET": SubResource("Animation_si7kk"),
-"dash_button_pressed": SubResource("Animation_n74k2")
+&"RESET": SubResource("Animation_si7kk"),
+&"dash_button_pressed": SubResource("Animation_n74k2")
 }
 
 [sub_resource type="Animation" id="Animation_pn65j"]
@@ -257,9 +257,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gm488"]
 _data = {
-"RESET": SubResource("Animation_pn65j"),
-"left_button_pressed": SubResource("Animation_44saj"),
-"left_button_released": SubResource("Animation_5f8cm")
+&"RESET": SubResource("Animation_pn65j"),
+&"left_button_pressed": SubResource("Animation_44saj"),
+&"left_button_released": SubResource("Animation_5f8cm")
 }
 
 [sub_resource type="Animation" id="Animation_daiq8"]
@@ -347,9 +347,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kay4s"]
 _data = {
-"RESET": SubResource("Animation_daiq8"),
-"right_button_pressed": SubResource("Animation_ff6ho"),
-"right_button_released": SubResource("Animation_gm488")
+&"RESET": SubResource("Animation_daiq8"),
+&"right_button_pressed": SubResource("Animation_ff6ho"),
+&"right_button_released": SubResource("Animation_gm488")
 }
 
 [node name="Control" type="Control"]

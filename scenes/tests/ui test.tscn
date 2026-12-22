@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://bmgt7rniwlwib"]
 
-[ext_resource type="Texture2D" uid="uid://bw3bg5gl5ffs7" path="res://game assets/bg/test_BW.png" id="1_hp1nj"]
+[ext_resource type="Texture2D" uid="uid://dhrv2shm2aaor" path="res://game assets/bg/test_BW.png" id="1_hp1nj"]
 
 [sub_resource type="GDScript" id="GDScript_0w1uf"]
 resource_name = "Logo"
@@ -103,9 +103,9 @@ tracks/1/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_aaull"]
 _data = {
-"Loop": SubResource("Animation_7620j"),
-"RESET": SubResource("Animation_q0f2c"),
-"Tap": SubResource("Animation_x1s4g")
+&"Loop": SubResource("Animation_7620j"),
+&"RESET": SubResource("Animation_q0f2c"),
+&"Tap": SubResource("Animation_x1s4g")
 }
 
 [node name="MainMenu" type="Control"]

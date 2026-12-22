@@ -12,7 +12,7 @@ config_version=5
 
 config/name="zagh va roobah"
 run/main_scene="res://scenes/tests/parallax_test.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/bg_color=Color(0.21336, 0.1848, 0.28, 1)
 boot_splash/show_image=false
 config/icon="res://game assets/ICON/IKON 2.png"

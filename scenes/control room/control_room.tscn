@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://dglie0le0lj5t"]
 
-[ext_resource type="Script" uid="uid://b8k56nhofhr6x" path="res://script/main_controller.gd" id="1_0sme6"]
-[ext_resource type="Script" uid="uid://dx5kfowp586to" path="res://script/scence control room/control_room.gd" id="1_80m0j"]
+[ext_resource type="Script" uid="uid://dk4eq63eal4aq" path="res://script/main_controller.gd" id="1_0sme6"]
+[ext_resource type="Script" uid="uid://cl3e68q6tvytj" path="res://script/scence control room/control_room.gd" id="1_80m0j"]
 [ext_resource type="PackedScene" uid="uid://c0wu5gy3vd6uo" path="res://scenes/zagh.tscn" id="2_woye3"]
 
 [node name="control_room" type="Node2D"]

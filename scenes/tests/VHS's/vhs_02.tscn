@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://xhpq7ifiwfu4"]
 
-[ext_resource type="Texture2D" uid="uid://kc5whiqb361t" path="res://game assets/ui/VHS/test.jpg" id="1_4fbj2"]
+[ext_resource type="Texture2D" uid="uid://btmcjhe8sr6dt" path="res://game assets/ui/VHS/test.jpg" id="1_4fbj2"]
 
 [sub_resource type="Animation" id="Animation_1u6mb"]
 resource_name = "Open"
@@ -107,8 +107,8 @@ tracks/3/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7ar1n"]
 _data = {
-"Open": SubResource("Animation_1u6mb"),
-"RESET": SubResource("Animation_i8ldj")
+&"Open": SubResource("Animation_1u6mb"),
+&"RESET": SubResource("Animation_i8ldj")
 }
 
 [node name="VHS_02" type="Node2D"]

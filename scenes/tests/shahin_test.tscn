@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c0wu5gy3vd6uo" path="res://scenes/zagh.tscn" id="1_lu2vy"]
 [ext_resource type="PackedScene" uid="uid://bfgxnlr3tawj0" path="res://scenes/moving objects/fasl1/shahin_indicator.tscn" id="3_miwj0"]
-[ext_resource type="Script" uid="uid://ph35g6yk8mqo" path="res://script/shahin_spawner.gd" id="4_8a1um"]
+[ext_resource type="Script" uid="uid://c2itmjwwkm1jp" path="res://script/shahin_spawner.gd" id="4_8a1um"]
 
 [node name="Node2D" type="Node2D"]
 

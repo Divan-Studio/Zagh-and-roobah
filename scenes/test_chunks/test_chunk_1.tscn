@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cxpyg7kildvka"]
 
-[ext_resource type="Script" path="res://script/scence control room/scene_movement.gd" id="1_k4e1p"]
-[ext_resource type="Texture2D" uid="uid://c284ol5tviprw" path="res://game assets/bg/test.png" id="2_kkq00"]
+[ext_resource type="Script" uid="uid://cchuntx12tufx" path="res://script/scence control room/scene_movement.gd" id="1_k4e1p"]
+[ext_resource type="Texture2D" uid="uid://f5rbgglx6o7x" path="res://game assets/bg/test.png" id="2_kkq00"]
 [ext_resource type="PackedScene" uid="uid://dgrpctaq6mq6g" path="res://scenes/tree.tscn" id="3_kkq00"]
 
 [node name="test_chunk 01" type="Node2D"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://xe380dgmh3lc"]
 
-[ext_resource type="Script" path="res://script/ui test/season_select2.gd" id="1_8n364"]
+[ext_resource type="Script" uid="uid://cn0m3u2fl1y1r" path="res://script/ui test/season_select2.gd" id="1_8n364"]
 [ext_resource type="PackedScene" uid="uid://dlhx1t478ctpo" path="res://scenes/tests/VHS's/vhs_00.tscn" id="2_cd2sq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ysf41"]

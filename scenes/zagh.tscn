@@ -1,58 +1,54 @@
-[gd_scene load_steps=59 format=3 uid="uid://c0wu5gy3vd6uo"]
+[gd_scene load_steps=55 format=3 uid="uid://c0wu5gy3vd6uo"]
 
-[ext_resource type="Script" path="res://script/zagh4.gd" id="1_ltp8s"]
-[ext_resource type="Texture2D" uid="uid://xapaq6sm0xg4" path="res://game assets/zagh/b_dash/w220001.png" id="2_aedpv"]
-[ext_resource type="Texture2D" uid="uid://d1p3uyt84x8ot" path="res://game assets/zagh/b_dash/w220002.png" id="3_bradf"]
-[ext_resource type="Texture2D" uid="uid://cqyvp4rdwmegt" path="res://game assets/zagh/b_dash/w220003.png" id="4_axcq8"]
-[ext_resource type="Texture2D" uid="uid://cghiusnd42fi1" path="res://game assets/zagh/b_dash/w220004.png" id="5_mx41s"]
-[ext_resource type="Texture2D" uid="uid://cf4c1q54t8xeg" path="res://game assets/zagh/jump 3/0001.png" id="5_uc1o5"]
-[ext_resource type="Texture2D" uid="uid://dnaa8q0o2gcmw" path="res://game assets/zagh/b_dash/w220005.png" id="6_1stkw"]
-[ext_resource type="Texture2D" uid="uid://brfyi1wipojre" path="res://game assets/zagh/jump 3/0002.png" id="6_whv4r"]
-[ext_resource type="Texture2D" uid="uid://c3erih5pgx6yu" path="res://game assets/zagh/b_dash/w220006.png" id="7_7vt3f"]
-[ext_resource type="Texture2D" uid="uid://bbx1qs3b0hror" path="res://game assets/zagh/jump 3/0003.png" id="7_qebp2"]
-[ext_resource type="Texture2D" uid="uid://cbkpf82kf7jmw" path="res://game assets/zagh/b_dash/w220007.png" id="8_2ggj4"]
-[ext_resource type="Texture2D" uid="uid://cdvnn8b0wgork" path="res://game assets/zagh/jump 3/0004.png" id="8_4a43g"]
-[ext_resource type="Texture2D" uid="uid://ce1jd7xc3u8rl" path="res://game assets/zagh/b_dash/w220008.png" id="9_bkksq"]
-[ext_resource type="Texture2D" uid="uid://n8kkqo4f3fka" path="res://game assets/zagh/jump 3/0005.png" id="9_br7jx"]
-[ext_resource type="Texture2D" uid="uid://ccx2f0chxmtew" path="res://game assets/zagh/b_dash/w220009.png" id="10_cbrdb"]
-[ext_resource type="Texture2D" uid="uid://cvvrr0sm28bql" path="res://game assets/zagh/jump 3/0006.png" id="10_dfaau"]
-[ext_resource type="Texture2D" uid="uid://5btrkhjbjug8" path="res://game assets/zagh/death/2/die 5/5550001.png" id="11_3xsmg"]
-[ext_resource type="Texture2D" uid="uid://bu8hp5y6pl1gk" path="res://game assets/zagh/jump 3/0007.png" id="11_xvigj"]
-[ext_resource type="Texture2D" uid="uid://cqb8xlvbnvg0w" path="res://game assets/zagh/death/2/die 5/5550002.png" id="12_8et2u"]
-[ext_resource type="Texture2D" uid="uid://cyprj2r0nj41o" path="res://game assets/zagh/jump 3/0008.png" id="12_utxvo"]
-[ext_resource type="Texture2D" uid="uid://cn7vylvw0bjbv" path="res://game assets/zagh/jump 3/0009.png" id="13_qpvmh"]
-[ext_resource type="Texture2D" uid="uid://dok6ef4uivfmr" path="res://game assets/zagh/death/2/die 5/5550003.png" id="13_rosrn"]
-[ext_resource type="Texture2D" uid="uid://cdhreykwyqpqg" path="res://game assets/zagh/death/2/die 5/5550004.png" id="14_duhb0"]
-[ext_resource type="Texture2D" uid="uid://doghxn0ptc4a6" path="res://game assets/zagh/death/2/die 5/5550005.png" id="15_hntiu"]
-[ext_resource type="Texture2D" uid="uid://baicft7xnr8km" path="res://game assets/zagh/death/2/die 5/5550006.png" id="16_i14h8"]
-[ext_resource type="Texture2D" uid="uid://cmhcbqu2unr8r" path="res://game assets/zagh/death/2/die 5/5550007.png" id="17_w06xo"]
-[ext_resource type="Texture2D" uid="uid://bv0okefajllko" path="res://game assets/zagh/death/2/die 5/5550008.png" id="18_mf8om"]
-[ext_resource type="Texture2D" uid="uid://cytigilr68pmq" path="res://game assets/zagh/death/2/die 5/5550009.png" id="19_d06g7"]
-[ext_resource type="Texture2D" uid="uid://d1l7t8nl6awiq" path="res://game assets/zagh/death/2/die 5/5550010.png" id="20_xc0p8"]
-[ext_resource type="Texture2D" uid="uid://dtbfvaqf15cnk" path="res://game assets/zagh/death/2/die 5/5550011.png" id="21_ybgw6"]
-[ext_resource type="Texture2D" uid="uid://cd3lbjqfk7u7b" path="res://game assets/zagh/death/2/die 5/5550012.png" id="22_505ku"]
-[ext_resource type="Texture2D" uid="uid://dhu2dcnavnxj0" path="res://game assets/zagh/death/2/die 5/5550013.png" id="23_uii7p"]
-[ext_resource type="Texture2D" uid="uid://c40pib08dmph5" path="res://game assets/zagh/death/2/die 5/5550014.png" id="24_ecmi7"]
-[ext_resource type="Texture2D" uid="uid://cyu3uas7vvy2n" path="res://game assets/zagh/death/2/die 5/5550015.png" id="25_vogbv"]
-[ext_resource type="Texture2D" uid="uid://g55x1yx0h4hk" path="res://game assets/zagh/death/2/die 5/5550016.png" id="26_6b4bp"]
-[ext_resource type="Texture2D" uid="uid://dwabl10h53ps4" path="res://game assets/zagh/f_dash/3/234340001.png" id="27_gg88d"]
-[ext_resource type="Texture2D" uid="uid://qhootf6mitdc" path="res://game assets/zagh/f_dash/3/234340002.png" id="28_rilrf"]
-[ext_resource type="Texture2D" uid="uid://dwjhbhbr3f3si" path="res://game assets/zagh/f_dash/3/234340003.png" id="29_6u6dp"]
-[ext_resource type="Texture2D" uid="uid://dpf4a1hc45p7j" path="res://game assets/zagh/f_dash/3/234340004.png" id="30_2rcqt"]
-[ext_resource type="Texture2D" uid="uid://df15opnsejrw0" path="res://game assets/zagh/f_dash/3/234340005.png" id="31_0o7cm"]
-[ext_resource type="Texture2D" uid="uid://dwyg4m04y2yqr" path="res://game assets/zagh/f_dash/3/234340006.png" id="32_10h2r"]
-[ext_resource type="Texture2D" uid="uid://bunhlgsn4puds" path="res://game assets/zagh/f_dash/3/234340007.png" id="33_nfy0m"]
-[ext_resource type="Texture2D" uid="uid://3cd02ykdvxj4" path="res://game assets/zagh/f_dash/3/234340008.png" id="34_mnug5"]
-[ext_resource type="Texture2D" uid="uid://c4d4cmihndlx7" path="res://game assets/zagh/f_dash/3/234340009.png" id="35_2f2oe"]
-[ext_resource type="Texture2D" uid="uid://c18a77shr0xrv" path="res://game assets/zagh/hit/4454760002.png" id="45_1uysc"]
-[ext_resource type="Texture2D" uid="uid://dmo2uqbobapl" path="res://game assets/zagh/hit/4454760003.png" id="46_bqttl"]
-[ext_resource type="Texture2D" uid="uid://ihqlrfi62y8b" path="res://game assets/zagh/hit/4454760004.png" id="47_2f23o"]
-[ext_resource type="Texture2D" uid="uid://bcm7wmh2c30li" path="res://game assets/zagh/hit/4454760005.png" id="48_ned0l"]
-[ext_resource type="Texture2D" uid="uid://canif3ief3fa" path="res://game assets/zagh/hit/4454760006.png" id="49_1gr4n"]
-[ext_resource type="Texture2D" uid="uid://ccj0liv8xhgb0" path="res://game assets/zagh/Idle/5687659680046.png" id="50_nlcs7"]
-[ext_resource type="Texture2D" uid="uid://b1sajawjk6ufd" path="res://game assets/zagh/Idle/5687659680047.png" id="51_xend5"]
-[ext_resource type="Texture2D" uid="uid://64u81abxojse" path="res://game assets/zagh/Idle/5687659680048.png" id="52_lteoa"]
-[ext_resource type="Texture2D" uid="uid://db7lr64kx8vk8" path="res://game assets/zagh/Idle/5687659680049.png" id="53_gxncs"]
+[ext_resource type="Script" uid="uid://b0ij8a4reoqnj" path="res://script/zagh4.gd" id="1_ltp8s"]
+[ext_resource type="Texture2D" uid="uid://cxsd0kk827wi6" path="res://game assets/zagh/b_dash/w220001.png" id="2_aedpv"]
+[ext_resource type="Texture2D" uid="uid://ybv1mvuhvuu4" path="res://game assets/zagh/b_dash/w220002.png" id="3_bradf"]
+[ext_resource type="Texture2D" uid="uid://bg1rhv5i43so3" path="res://game assets/zagh/b_dash/w220003.png" id="4_axcq8"]
+[ext_resource type="Texture2D" uid="uid://bkg14qiw2lwm6" path="res://game assets/zagh/b_dash/w220004.png" id="5_mx41s"]
+[ext_resource type="Texture2D" uid="uid://b0uf7emaa8a7c" path="res://game assets/zagh/jump 3/0001.png" id="5_uc1o5"]
+[ext_resource type="Texture2D" uid="uid://ncbves4743dn" path="res://game assets/zagh/b_dash/w220005.png" id="6_1stkw"]
+[ext_resource type="Texture2D" uid="uid://cc137m1hifyqg" path="res://game assets/zagh/jump 3/0002.png" id="6_whv4r"]
+[ext_resource type="Texture2D" uid="uid://kfqlbn53ti58" path="res://game assets/zagh/b_dash/w220006.png" id="7_7vt3f"]
+[ext_resource type="Texture2D" uid="uid://brs3d816kxfiv" path="res://game assets/zagh/jump 3/0003.png" id="7_qebp2"]
+[ext_resource type="Texture2D" uid="uid://byolxy8m3whev" path="res://game assets/zagh/b_dash/w220007.png" id="8_2ggj4"]
+[ext_resource type="Texture2D" uid="uid://b1rpqjwj3utj0" path="res://game assets/zagh/jump 3/0004.png" id="8_4a43g"]
+[ext_resource type="Texture2D" uid="uid://btgi8knf8va60" path="res://game assets/zagh/b_dash/w220008.png" id="9_bkksq"]
+[ext_resource type="Texture2D" uid="uid://cm4gppb13y2sq" path="res://game assets/zagh/jump 3/0005.png" id="9_br7jx"]
+[ext_resource type="Texture2D" uid="uid://dxj6bgpaanfkj" path="res://game assets/zagh/b_dash/w220009.png" id="10_cbrdb"]
+[ext_resource type="Texture2D" uid="uid://pbg2ltijr44w" path="res://game assets/zagh/jump 3/0006.png" id="10_dfaau"]
+[ext_resource type="Texture2D" uid="uid://co1112nh851fg" path="res://game assets/zagh/death/2/die 5/5550001.png" id="11_3xsmg"]
+[ext_resource type="Texture2D" uid="uid://dajikk7lxamrc" path="res://game assets/zagh/jump 3/0007.png" id="11_xvigj"]
+[ext_resource type="Texture2D" uid="uid://bejay86fh3cut" path="res://game assets/zagh/death/2/die 5/5550002.png" id="12_8et2u"]
+[ext_resource type="Texture2D" uid="uid://3ues8j6bvkly" path="res://game assets/zagh/jump 3/0008.png" id="12_utxvo"]
+[ext_resource type="Texture2D" uid="uid://chkkji6wjsuo6" path="res://game assets/zagh/jump 3/0009.png" id="13_qpvmh"]
+[ext_resource type="Texture2D" uid="uid://bg1mflxnosbjr" path="res://game assets/zagh/death/2/die 5/5550003.png" id="13_rosrn"]
+[ext_resource type="Texture2D" uid="uid://d2c8h7p0lfmmr" path="res://game assets/zagh/death/2/die 5/5550004.png" id="14_duhb0"]
+[ext_resource type="Texture2D" uid="uid://dmdqptyxfkxgb" path="res://game assets/zagh/death/2/die 5/5550005.png" id="15_hntiu"]
+[ext_resource type="Texture2D" uid="uid://r2cbda7rcy03" path="res://game assets/zagh/death/2/die 5/5550006.png" id="16_i14h8"]
+[ext_resource type="Texture2D" uid="uid://cw6ijghmtd8om" path="res://game assets/zagh/death/2/die 5/5550007.png" id="17_w06xo"]
+[ext_resource type="Texture2D" uid="uid://cjr4g2o2wqelp" path="res://game assets/zagh/death/2/die 5/5550008.png" id="18_mf8om"]
+[ext_resource type="Texture2D" uid="uid://05nuuo4cor7s" path="res://game assets/zagh/death/2/die 5/5550009.png" id="19_d06g7"]
+[ext_resource type="Texture2D" uid="uid://lsjfe21i5tqt" path="res://game assets/zagh/death/2/die 5/5550010.png" id="20_xc0p8"]
+[ext_resource type="Texture2D" uid="uid://3wt4fxeayn0" path="res://game assets/zagh/death/2/die 5/5550011.png" id="21_ybgw6"]
+[ext_resource type="Texture2D" uid="uid://dn80mmcf6it3w" path="res://game assets/zagh/death/2/die 5/5550012.png" id="22_505ku"]
+[ext_resource type="Texture2D" uid="uid://6blnvw7h08uv" path="res://game assets/zagh/death/2/die 5/5550013.png" id="23_uii7p"]
+[ext_resource type="Texture2D" uid="uid://c74u71jdfkbw6" path="res://game assets/zagh/death/2/die 5/5550014.png" id="24_ecmi7"]
+[ext_resource type="Texture2D" uid="uid://comj0u53425u4" path="res://game assets/zagh/death/2/die 5/5550015.png" id="25_vogbv"]
+[ext_resource type="Texture2D" uid="uid://bs3q5vfyg2a0r" path="res://game assets/zagh/death/2/die 5/5550016.png" id="26_6b4bp"]
+[ext_resource type="Texture2D" uid="uid://bxc0uaeg2o333" path="res://game assets/zagh/f_dash/3/234340001.png" id="27_gg88d"]
+[ext_resource type="Texture2D" uid="uid://d08g52o4qfbov" path="res://game assets/zagh/f_dash/3/234340002.png" id="28_rilrf"]
+[ext_resource type="Texture2D" uid="uid://cj8osyypwu5eu" path="res://game assets/zagh/f_dash/3/234340003.png" id="29_6u6dp"]
+[ext_resource type="Texture2D" uid="uid://b8mwmk0g23o5i" path="res://game assets/zagh/f_dash/3/234340004.png" id="30_2rcqt"]
+[ext_resource type="Texture2D" uid="uid://b2q4s4qqviwlk" path="res://game assets/zagh/f_dash/3/234340005.png" id="31_0o7cm"]
+[ext_resource type="Texture2D" uid="uid://dfsif80ub4mhg" path="res://game assets/zagh/f_dash/3/234340006.png" id="32_10h2r"]
+[ext_resource type="Texture2D" uid="uid://cjfqpydepoaah" path="res://game assets/zagh/f_dash/3/234340007.png" id="33_nfy0m"]
+[ext_resource type="Texture2D" uid="uid://1gt3vmkuocrn" path="res://game assets/zagh/f_dash/3/234340008.png" id="34_mnug5"]
+[ext_resource type="Texture2D" uid="uid://dyn1fy054kf2v" path="res://game assets/zagh/f_dash/3/234340009.png" id="35_2f2oe"]
+[ext_resource type="Texture2D" uid="uid://cdjksdhkid0vd" path="res://game assets/zagh/hit/4454760002.png" id="45_1uysc"]
+[ext_resource type="Texture2D" uid="uid://b5y3cfidkvocf" path="res://game assets/zagh/hit/4454760003.png" id="46_bqttl"]
+[ext_resource type="Texture2D" uid="uid://bkobunu6h8ho4" path="res://game assets/zagh/hit/4454760004.png" id="47_2f23o"]
+[ext_resource type="Texture2D" uid="uid://bthkv732y7r8y" path="res://game assets/zagh/hit/4454760005.png" id="48_ned0l"]
+[ext_resource type="Texture2D" uid="uid://bgef31kautch4" path="res://game assets/zagh/hit/4454760006.png" id="49_1gr4n"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_es7fa"]
 animations = [{
@@ -230,16 +226,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("50_nlcs7")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("51_xend5")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("52_lteoa")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("53_gxncs")
+"texture": null
 }],
 "loop": false,
 "name": &"Idle",
@@ -283,8 +279,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yso43"]
 _data = {
-"InvincibleAnim": SubResource("Animation_ut4l8"),
-"RESET": SubResource("Animation_d6ra8")
+&"InvincibleAnim": SubResource("Animation_ut4l8"),
+&"RESET": SubResource("Animation_d6ra8")
 }
 
 [node name="Player" type="CharacterBody2D"]
