@@ -16,7 +16,7 @@ flip_h = true
 [node name="connection point" type="Node2D" parent="."]
 position = Vector2(1920, 0)
 
-[node name="tree 2" parent="." instance=ExtResource("3_8kneq")]
+[node name="Tree" parent="." instance=ExtResource("3_8kneq")]
 position = Vector2(565, 548)
 
 [node name="tree" parent="." instance=ExtResource("4_25023")]

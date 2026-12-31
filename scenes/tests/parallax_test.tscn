@@ -230,7 +230,7 @@ position = Vector2(11775, 181)
 [node name="Cheese9" parent="ParallaxBackground/ParallaxLayer9" instance=ExtResource("18_chalt")]
 position = Vector2(12677, 961)
 
-[node name="dash_effect2" parent="." instance=ExtResource("10_axqkk")]
+[node name="DashEffect" parent="." instance=ExtResource("10_axqkk")]
 position = Vector2(205, 480)
 scale = Vector2(0.978327, 0.978327)
 

@@ -21,7 +21,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("RotaionPoint:rotation")
+tracks/0/path = NodePath("RotationPoint:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -33,7 +33,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("RotaionPoint:scale")
+tracks/1/path = NodePath("RotationPoint:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -48,7 +48,7 @@ resource_name = "rot"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("RotaionPoint:rotation")
+tracks/0/path = NodePath("RotationPoint:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -60,7 +60,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("RotaionPoint:scale")
+tracks/1/path = NodePath("RotationPoint:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -141,7 +141,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("fly touch inpuut:position")
+tracks/4/path = NodePath("fly_touch_input:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -153,7 +153,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("fly touch inpuut:scale")
+tracks/5/path = NodePath("fly_touch_input:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -193,7 +193,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("fly touch inpuut:position")
+tracks/0/path = NodePath("fly_touch_input:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -205,7 +205,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("fly touch inpuut:scale")
+tracks/1/path = NodePath("fly_touch_input:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -221,7 +221,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("fly touch inpuut:position")
+tracks/0/path = NodePath("fly_touch_input:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -233,7 +233,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("fly touch inpuut:scale")
+tracks/1/path = NodePath("fly_touch_input:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -612,10 +612,10 @@ position = Vector2(961, 546)
 scale = Vector2(1.01374, 1.01374)
 texture = ExtResource("1_8u1bu")
 
-[node name="RotaionPoint" type="Marker2D" parent="."]
+[node name="RotationPoint" type="Marker2D" parent="."]
 position = Vector2(615, 1660)
 
-[node name="tree 2" parent="RotaionPoint" instance=ExtResource("2_vj7f4")]
+[node name="Tree" parent="RotationPoint" instance=ExtResource("2_vj7f4")]
 position = Vector2(325, -1170)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -623,7 +623,7 @@ libraries = {
 "": SubResource("AnimationLibrary_1dqgb")
 }
 
-[node name="dash_effect2" parent="." instance=ExtResource("3_p1dan")]
+[node name="DashEffect" parent="." instance=ExtResource("3_p1dan")]
 position = Vector2(205, 480)
 scale = Vector2(0.978327, 0.978327)
 
@@ -634,7 +634,7 @@ scale = Vector2(3, 3)
 [node name="CanvasGroup" type="CanvasGroup" parent="."]
 z_index = 20
 
-[node name="fly touch inpuut" type="TouchScreenButton" parent="CanvasGroup"]
+[node name="fly_touch_input" type="TouchScreenButton" parent="CanvasGroup"]
 position = Vector2(1624, 774)
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("5_2g8yp")
@@ -753,7 +753,7 @@ layout_mode = 2
 text = "مکث"
 horizontal_alignment = 1
 
-[node name="ResumButton" type="Button" parent="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer"]
 custom_minimum_size = Vector2(250, 80)
 layout_mode = 2
 text = "ادامه"
@@ -794,8 +794,8 @@ shape = SubResource("SegmentShape2D_tnwj4")
 [node name="Camera2D" type="Camera2D" parent="." groups=["camera"]]
 position = Vector2(960, 540)
 
-[connection signal="pressed" from="CanvasGroup/fly touch inpuut" to="CanvasGroup/fly touch inpuut" method="_on_pressed"]
-[connection signal="released" from="CanvasGroup/fly touch inpuut" to="CanvasGroup/fly touch inpuut" method="_on_released"]
+[connection signal="pressed" from="CanvasGroup/fly_touch_input" to="CanvasGroup/fly_touch_input" method="_on_pressed"]
+[connection signal="released" from="CanvasGroup/fly_touch_input" to="CanvasGroup/fly_touch_input" method="_on_released"]
 [connection signal="pressed" from="CanvasGroup/dash touch input" to="CanvasGroup/dash touch input" method="_on_pressed"]
 [connection signal="released" from="CanvasGroup/dash touch input" to="CanvasGroup/dash touch input" method="_on_released"]
 [connection signal="pressed" from="CanvasGroup/left touch input" to="CanvasGroup/left touch input" method="_on_pressed"]
@@ -803,7 +803,7 @@ position = Vector2(960, 540)
 [connection signal="pressed" from="CanvasGroup/right touch input" to="CanvasGroup/right touch input" method="_on_pressed"]
 [connection signal="released" from="CanvasGroup/right touch input" to="CanvasGroup/right touch input" method="_on_released"]
 [connection signal="pressed" from="PauseButton/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer/ResumButton" to="." method="_on_resum_button_pressed"]
+[connection signal="pressed" from="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="PauseButton/PausePanel/ColorRect/CenterContainer/PanelContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="zagh va roobah"
-run/main_scene="res://scenes/tests/parallax_test.tscn"
+run/main_scene="res://scenes/test.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/bg_color=Color(0.21336, 0.1848, 0.28, 1)
 boot_splash/show_image=false

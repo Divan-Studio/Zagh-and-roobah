@@ -372,7 +372,7 @@ offset_top = -40.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="fly touch inpuut" type="TouchScreenButton" parent="Fly"]
+[node name="fly_touch_input" type="TouchScreenButton" parent="Fly"]
 position = Vector2(-261, -260)
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("1_qneq4")
@@ -429,7 +429,7 @@ shape = SubResource("RectangleShape2D_nmp27")
 script = ExtResource("8_c6683")
 
 [node name="FlyButtonAnimation" type="AnimationPlayer" parent="."]
-root_node = NodePath("../Fly/fly touch inpuut")
+root_node = NodePath("../Fly/fly_touch_input")
 libraries = {
 "": SubResource("AnimationLibrary_xrtyr")
 }
@@ -452,8 +452,8 @@ libraries = {
 "": SubResource("AnimationLibrary_kay4s")
 }
 
-[connection signal="pressed" from="Fly/fly touch inpuut" to="Fly/fly touch inpuut" method="_on_pressed"]
-[connection signal="released" from="Fly/fly touch inpuut" to="Fly/fly touch inpuut" method="_on_released"]
+[connection signal="pressed" from="Fly/fly_touch_input" to="Fly/fly_touch_input" method="_on_pressed"]
+[connection signal="released" from="Fly/fly_touch_input" to="Fly/fly_touch_input" method="_on_released"]
 [connection signal="pressed" from="Dash/dash touch input" to="Dash/dash touch input" method="_on_pressed"]
 [connection signal="released" from="Dash/dash touch input" to="Dash/dash touch input" method="_on_released"]
 [connection signal="pressed" from="Left/left touch input" to="Left/left touch input" method="_on_pressed"]

@@ -12,7 +12,7 @@ func _ready():
 func _on_pause_button_pressed():
 	pause_game()
 
-func _on_resum_button_pressed():
+func _on_resume_button_pressed():
 	resume_game()
 
 func _on_settings_button_pressed():

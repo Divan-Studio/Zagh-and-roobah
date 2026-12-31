@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @onready var player_anim: AnimatedSprite2D = $AnimatedSprite2D
-@onready var dash_effect_signal: Node2D = $"../dash_effect2"
+@onready var dash_effect_signal: Node2D = $"../DashEffect"
 @onready var invincible_anim: AnimationPlayer = $InvincibleAnim
 
 const hiteffect: PackedScene = preload("res://game assets/effects/zagh/hit_effect/hit_effect.tscn")

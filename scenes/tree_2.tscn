@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yrm5o"]
 size = Vector2(105, 105.5)
 
-[node name="tree 2" type="Area2D"]
+[node name="Tree" type="Area2D"]
 script = ExtResource("1_wmt7p")
 
 [node name="Back" type="Sprite2D" parent="."]
