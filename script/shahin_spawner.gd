@@ -1,8 +1,9 @@
 extends Node2D
 
-var shahin_path
 signal shahin_come
 var spawn_y
 func _on_shahin_come():
-	shahin_path = load("res://scenes/moving objects/fasl1/shahin.tscn")
-	add_child(shahin_path.instantiate())
+	var shahin_scene := preload("res://scenes/moving objects/fasl1/shahin.tscn")
+	var shahin = shahin_scene.instantiate()
+	shahin.spawn_y = spawn_y
+	add_child(shahin)

@@ -287,7 +287,7 @@ _data = {
 &"RESET": SubResource("Animation_d6ra8")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_ltp8s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

@@ -9,7 +9,7 @@ func _ready():
 	cheese_effect.play("spark")
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
+	if body.is_in_group("player"):
 		cheese.speed_scale = 1
 		cheese.play("eaten")
 		cheese_effect.play("destroy")

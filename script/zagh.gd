@@ -42,22 +42,15 @@ func _ready():
 	player_anim.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta):
-	
 	match state:
 		State.death:
-			emit_signal("death")
-			next_animtion = "Death"
-			if player_anim.frame == 13 and !death_fall:
-				player_anim.speed_scale = 0
-				death_fall = true
-				await get_tree().create_timer(1).timeout
-				extra_death()
+			velocity = Vector2.ZERO
 		State.fly:
 			fly_state(delta)
 		State.dash:
 			dash_state(delta)
 		State.hit:
-			hit(delta)
+			hit_state(delta)
 	move_and_slide()
 
 func fly_state(delta):
@@ -67,7 +60,7 @@ func fly_state(delta):
 		velocity.y += gravity * delta
 	else:
 		if velocity.y > 0:
-			velocity.y = move_toward(velocity.y , 0 , 100)
+			velocity.y = move_toward(velocity.y, 0.0, 100.0 * delta)
 	if global_position.y < max_height:
 		next_animtion = "Idle"
 	elif velocity.y > 0:
@@ -85,17 +78,18 @@ func fly_state(delta):
 	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0 :
 		dash_action()
 		dash_effect()
-	if dash_cooldown_timer > 0 :
-		dash_cooldown_timer -= delta
+	if dash_cooldown_timer > 0:
+		dash_cooldown_timer = maxf(0.0, dash_cooldown_timer - delta)
 
 func dash_action():
 	state = State.dash
 	dash_timer = dash_time
 	dash_cooldown_timer = dash_cooldown
 
-	var dir = Input.get_axis("left","right")
-	if dir >= 0 :
-		dir = 1
+	var dir = Input.get_axis("left", "right")
+	if is_zero_approx(dir):
+		dir = 1.0
+	if dir > 0.0:
 		change_animation("F_dash")
 	else:
 		change_animation("B_dash")
@@ -103,9 +97,8 @@ func dash_action():
 	velocity = Vector2( dash_speed * dir , 0)
 
 func dash_state(delta):
-	dash_cooldown_timer -= delta
-	dash_timer -= delta
-	if dash_timer <= 0 :
+	dash_timer = maxf(0.0, dash_timer - delta)
+	if dash_timer <= 0.0:
 		velocity.x = move_toward(velocity.x , 0 , dash_acceleration * delta)
 		state = State.fly
 
@@ -116,14 +109,22 @@ func _on_death():
 		return
 	is_dead = true
 	change_animation("Death")
-	death_animation()
+	velocity = Vector2.ZERO
+	z_index = 5
 	camera_zoom()
 	state = State.death
-	await get_tree().create_timer(4).timeout
+	death_animation()
+	await get_tree().create_timer(1.0, true).timeout
+	if not is_inside_tree():
+		return
+	extra_death()
+	await get_tree().create_timer(3.0, true).timeout
 	GameManager.camera_shake(0.4, 50.0)
 
 func camera_zoom():
 	var camera: Camera2D = get_tree().get_first_node_in_group("camera")
+	if not is_instance_valid(camera):
+		return
 	var max_pos = Vector2(1920, 1080)
 	var min_pos = Vector2(0, 0)
 	var target_pos = global_position.clamp(min_pos, max_pos)
@@ -132,17 +133,16 @@ func camera_zoom():
 	tween.tween_property(camera, "position", target_pos, 1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUINT)
 	tween.tween_property(camera, "zoom", Vector2(1.5, 1.5), 1).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_QUINT)
 
-func hit(delta):
+func hit_state(delta):
 	max_height = get_viewport_rect().size.y - 100
-	velocity.y = move_toward(velocity.y , 0 , 10)
-	velocity.x = move_toward(velocity.x , 300 * sign(velocity.x) , 50)
-	#apply gravity
-	if velocity.y < 450 * 1.7 and (max_height > global_position.y):
+	velocity.y = move_toward(velocity.y, 0.0, 600.0 * delta)
+	velocity.x = move_toward(velocity.x, 300.0 * signf(velocity.x), 3000.0 * delta)
+	if velocity.y < 450.0 * 1.7 and max_height > global_position.y:
 		velocity.y += gravity * delta
-	else: velocity.y = move_toward(velocity.y , 0 , 50)
-	player_anim.animation = "Hit"
-	await player_anim.animation_finished
-	state = State.fly
+	else:
+		velocity.y = move_toward(velocity.y, 0.0, 3000.0 * delta)
+	if player_anim.animation != "Hit":
+		change_animation("Hit")
 
 func hit_effect():
 	var effect_id = hiteffect.instantiate()
@@ -152,22 +152,24 @@ func hit_effect():
 	effect_id.scale /= 1.5
 	$"../CanvasLayer/AnimationPlayer".play("hit_effect")
 	$"../CanvasLayer".show()
-	get_tree().paused = true
-	await get_tree().create_timer(0.2).timeout
-	get_tree().paused = false
+	await _brief_hit_stop()
 
 func death_animation():
 	velocity = Vector2.ZERO
 	z_index = 5
-	hit_effect()
+	var effect_id = hiteffect.instantiate()
+	get_parent().add_child(effect_id)
+	effect_id.global_position = global_position
+	effect_id.z_index = 50
+	effect_id.scale /= 1.5
+	$"../CanvasLayer/AnimationPlayer".play("hit_effect")
+	$"../CanvasLayer".show()
 
 func extra_death():
 	player_anim.frame += 1
 	$"../CanvasLayer/AnimationPlayer".play("hit_effect")
 	$"../CanvasLayer".show()
-	get_tree().paused = true
-	await get_tree().create_timer(0.2).timeout
-	get_tree().paused = false
+	await _brief_hit_stop()
 	var fall_animation = create_tween()
 	fall_animation.tween_property(self, "velocity", Vector2(0,-1000), 0.1).set_ease(Tween.EASE_IN)
 	fall_animation.tween_property(self, "velocity", Vector2.ZERO, 0.3).set_ease(Tween.EASE_OUT)
@@ -180,7 +182,17 @@ func dash_effect():
 	pass
 
 func _on_animation_finished():
+	if state == State.hit and player_anim.animation == "Hit":
+		state = State.fly
+		return
 	change_animation(next_animtion)
+
+func _brief_hit_stop() -> void:
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	await get_tree().create_timer(0.2, true).timeout
+	if is_inside_tree():
+		get_tree().paused = was_paused
 
 func change_animation(animation_input):
 	if player_anim.animation == "Death":
@@ -194,7 +206,7 @@ func _on_hit():
 	invinciblity()
 	GameManager.take_damage(1)
 	if GameManager.current_health <= 0:
-		_on_death()
+		death.emit()
 		GameManager.camera_shake(0.2, 25.0)
 		return
 	GameManager.camera_shake(0.2, 5.0)
@@ -205,6 +217,7 @@ func _on_hit():
 func invinciblity():
 	invincible = true
 	$CollisionShape2D.call_deferred("set_disabled", true)
-	await get_tree().create_timer(2).timeout
-	$CollisionShape2D.call_deferred("set_disabled" , false)
-	invincible = false
+	await get_tree().create_timer(2.0, true).timeout
+	if is_inside_tree():
+		$CollisionShape2D.call_deferred("set_disabled", false)
+		invincible = false

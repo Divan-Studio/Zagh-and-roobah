@@ -10,10 +10,10 @@
 position = Vector2(151, 597)
 scale = Vector2(2.5, 2.5)
 
-[node name="shahin spawner" type="Node2D" parent="."]
+[node name="ShahinSpawner" type="Node2D" parent="." groups=["shahin_spawner"]]
 script = ExtResource("4_8a1um")
 
 [node name="shahin indicator" parent="." instance=ExtResource("3_miwj0")]
 position = Vector2(1927, 807)
 
-[connection signal="shahin_come" from="shahin spawner" to="shahin spawner" method="_on_shahin_come"]
+[connection signal="shahin_come" from="ShahinSpawner" to="ShahinSpawner" method="_on_shahin_come"]

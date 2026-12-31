@@ -19,7 +19,8 @@ func _on_settings_button_pressed():
 	print("تنظیمات و بعدا اضافه میکنم حالا حال ندارم")
 
 func _on_main_menu_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/tests/game_manager.tscn")
+	GameManager.reset_health()
+	GameManager.load_screen("res://scenes/tests/main_menu.tscn")
 
 func pause_game():
 	get_tree().paused = true
