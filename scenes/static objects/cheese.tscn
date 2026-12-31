@@ -1,28 +1,28 @@
 [gd_scene load_steps=30 format=3 uid="uid://c3wa5og12lbu8"]
 
-[ext_resource type="Script" uid="uid://bt5143ekgkfxo" path="res://script/static objects/cheese.gd" id="1_gv0ur"]
-[ext_resource type="Texture2D" uid="uid://cctqw5uc3upmi" path="res://game assets/static objects/cheese/777/frame0000.png" id="2_njxlu"]
-[ext_resource type="Texture2D" uid="uid://dm7v5ah0nlqtb" path="res://game assets/static objects/cheese/777/frame0001.png" id="3_euany"]
-[ext_resource type="Texture2D" uid="uid://ceo5acxmnyqkr" path="res://game assets/static objects/cheese/777/frame0002.png" id="4_k7wti"]
-[ext_resource type="Texture2D" uid="uid://x7nw7ge8ofx4" path="res://game assets/static objects/cheese/777/frame0003.png" id="5_oa3p7"]
-[ext_resource type="Texture2D" uid="uid://dfp584eomo5iw" path="res://game assets/static objects/cheese/777/frame0004.png" id="6_1n7xw"]
-[ext_resource type="Texture2D" uid="uid://dpnabkv0o4on3" path="res://game assets/static objects/cheese/2/frame0000.png" id="7_nnkuv"]
-[ext_resource type="Texture2D" uid="uid://c0l85ewbfg4jm" path="res://game assets/static objects/cheese/777/frame0005.png" id="7_uen3p"]
-[ext_resource type="Texture2D" uid="uid://dt4iesfqxkoal" path="res://game assets/static objects/cheese/777/frame0006.png" id="8_me5cl"]
-[ext_resource type="Texture2D" uid="uid://hx4jlqtlrefj" path="res://game assets/static objects/cheese/2/frame0001.png" id="8_rw74j"]
-[ext_resource type="Texture2D" uid="uid://ce6nhh1dj3kl3" path="res://game assets/static objects/cheese/2/frame0002.png" id="9_kaxhv"]
-[ext_resource type="Texture2D" uid="uid://le3c8vds18c8" path="res://game assets/static objects/cheese/777/frame0007.png" id="9_vjv81"]
-[ext_resource type="Texture2D" uid="uid://dekt43qt4vpw0" path="res://game assets/static objects/cheese/777/frame0008.png" id="10_hxjue"]
-[ext_resource type="Texture2D" uid="uid://cn12ex052rffg" path="res://game assets/static objects/cheese/3/frame0000.png" id="10_uaryi"]
-[ext_resource type="Texture2D" uid="uid://cop38ienlwqyr" path="res://game assets/static objects/cheese/3/frame0001.png" id="11_6nfs5"]
-[ext_resource type="Texture2D" uid="uid://dnrbho151s5i1" path="res://game assets/static objects/cheese/3/frame0002.png" id="12_4orii"]
-[ext_resource type="Texture2D" uid="uid://y0yvd8ox0g4" path="res://game assets/static objects/cheese/3/frame0003.png" id="13_ppu7n"]
-[ext_resource type="Texture2D" uid="uid://che7ywxaeij6w" path="res://game assets/static objects/cheese/3/frame0004.png" id="14_suc56"]
-[ext_resource type="Texture2D" uid="uid://btbvw01rh8iye" path="res://game assets/static objects/cheese/3/frame0005.png" id="15_qnobr"]
-[ext_resource type="Texture2D" uid="uid://drx58jrbocv8x" path="res://game assets/static objects/cheese/3/frame0006.png" id="16_nyy52"]
-[ext_resource type="Texture2D" uid="uid://dyhq2ukapp3w8" path="res://game assets/static objects/cheese/3/frame0007.png" id="17_sokac"]
-[ext_resource type="Texture2D" uid="uid://rjmnssf13kpt" path="res://game assets/static objects/cheese/3/frame0008.png" id="18_v60f8"]
-[ext_resource type="Texture2D" uid="uid://qskq4t4fh133" path="res://game assets/static objects/cheese/3/frame0009.png" id="19_0ualh"]
+[ext_resource type="Script" uid="uid://5rf8lv6ga7lf" path="res://script/static objects/cheese.gd" id="1_gv0ur"]
+[ext_resource type="Texture2D" uid="uid://bipm56bbku6qw" path="res://game assets/static objects/cheese/777/frame0000.png" id="2_njxlu"]
+[ext_resource type="Texture2D" uid="uid://q6vai6gafmeu" path="res://game assets/static objects/cheese/777/frame0001.png" id="3_euany"]
+[ext_resource type="Texture2D" uid="uid://dq4rhaetk4q6j" path="res://game assets/static objects/cheese/777/frame0002.png" id="4_k7wti"]
+[ext_resource type="Texture2D" uid="uid://ck5tpt1u2qj4g" path="res://game assets/static objects/cheese/777/frame0003.png" id="5_oa3p7"]
+[ext_resource type="Texture2D" uid="uid://jqewri4cgdp6" path="res://game assets/static objects/cheese/777/frame0004.png" id="6_1n7xw"]
+[ext_resource type="Texture2D" uid="uid://dmux6hbt5evlt" path="res://game assets/static objects/cheese/2/frame0000.png" id="7_nnkuv"]
+[ext_resource type="Texture2D" uid="uid://ccum8wq1eirmf" path="res://game assets/static objects/cheese/777/frame0005.png" id="7_uen3p"]
+[ext_resource type="Texture2D" uid="uid://crs4jo0m2404e" path="res://game assets/static objects/cheese/777/frame0006.png" id="8_me5cl"]
+[ext_resource type="Texture2D" uid="uid://yok0lswybcu4" path="res://game assets/static objects/cheese/2/frame0001.png" id="8_rw74j"]
+[ext_resource type="Texture2D" uid="uid://ca4e8fr4kkwpe" path="res://game assets/static objects/cheese/2/frame0002.png" id="9_kaxhv"]
+[ext_resource type="Texture2D" uid="uid://cc61o6hjqccah" path="res://game assets/static objects/cheese/777/frame0007.png" id="9_vjv81"]
+[ext_resource type="Texture2D" uid="uid://bv2ohjithw74w" path="res://game assets/static objects/cheese/777/frame0008.png" id="10_hxjue"]
+[ext_resource type="Texture2D" uid="uid://bdsv3v6r4g3oq" path="res://game assets/static objects/cheese/3/frame0000.png" id="10_uaryi"]
+[ext_resource type="Texture2D" uid="uid://cuxuwg2nwpmj2" path="res://game assets/static objects/cheese/3/frame0001.png" id="11_6nfs5"]
+[ext_resource type="Texture2D" uid="uid://b6kh000nhxxfh" path="res://game assets/static objects/cheese/3/frame0002.png" id="12_4orii"]
+[ext_resource type="Texture2D" uid="uid://xeu7jpg0heu4" path="res://game assets/static objects/cheese/3/frame0003.png" id="13_ppu7n"]
+[ext_resource type="Texture2D" uid="uid://27memqu5r4lw" path="res://game assets/static objects/cheese/3/frame0004.png" id="14_suc56"]
+[ext_resource type="Texture2D" uid="uid://cw840wj16le5b" path="res://game assets/static objects/cheese/3/frame0005.png" id="15_qnobr"]
+[ext_resource type="Texture2D" uid="uid://bi6c6nob1ynq5" path="res://game assets/static objects/cheese/3/frame0006.png" id="16_nyy52"]
+[ext_resource type="Texture2D" uid="uid://chtbbbmp713py" path="res://game assets/static objects/cheese/3/frame0007.png" id="17_sokac"]
+[ext_resource type="Texture2D" uid="uid://d1cpk2l4wd3bh" path="res://game assets/static objects/cheese/3/frame0008.png" id="18_v60f8"]
+[ext_resource type="Texture2D" uid="uid://betx4xnpyo7l5" path="res://game assets/static objects/cheese/3/frame0009.png" id="19_0ualh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yr3xt"]
 animations = [{
@@ -192,7 +192,7 @@ shape = SubResource("CapsuleShape2D_hgqjx")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_ixifk")
+&"": SubResource("AnimationLibrary_ixifk")
 }
 autoplay = "Cheese_Idle"
 
